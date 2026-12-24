@@ -4,13 +4,13 @@ Siete juegos en español para jugar en grupo, con un solo móvil o con varios po
 
 | | Juego | De qué va | Personas |
 |:-:|---|---|:-:|
-| <img src="borron/app/assets/web/img/icon.png" width="72" alt="Icono de Borrón"> | [**Borrón**](borron) | Dos equipos buscan sus palabras a partir de pistas de una sola palabra. Quien destapa el borrón pierde en el acto. | 4 a 20 |
-| <img src="caradura/app/assets/web/img/icon.png" width="72" alt="Icono de Caradura"> | [**Caradura**](caradura) | Faroles en la oficina: di que eres del departamento que te conviene y confía en que nadie lo dude. | 2 a 8 |
-| <img src="eco/app/assets/web/img/icon.png" width="72" alt="Icono de Eco"> | [**Eco**](eco) | Robos en bucle: cada ladrón entra en el museo mientras los anteriores repiten sus pasos. Tiene una aventura de 48 niveles. | 1 a 6 |
-| <img src="ensueno/app/assets/web/img/icon.png" width="72" alt="Icono de Ensueño"> | [**Ensueño**](ensueno) | Da una pista sobre una carta ilustrada: tiene que acertarla alguien, pero no todos. | 3 a 8 |
-| <img src="polizon/app/assets/web/img/icon.png" width="72" alt="Icono de Polizón"> | [**Polizón**](polizon) | Todos saben dónde ha atracado el barco menos el polizón. Descúbranlo con preguntas antes de que lo adivine. | 3 a 10 |
-| <img src="topera/app/assets/web/img/icon.png" width="72" alt="Icono de Topera"> | [**Topera**](topera) | Los topos cavan juntos en busca de trufas, pero alguno quiere que no lleguen. | 3 a 8 |
-| <img src="secret-hitler/res/mipmap-xxxhdpi/ic.png" width="72" alt="Icono de Secret Hitler"> | [**Secret Hitler**](secret-hitler) | Versión no oficial en español del juego de roles ocultos. | 5 a 10 |
+| <img src="juegos-android-code/borron/app/assets/web/img/icon.png" width="72" alt="Icono de Borrón"> | [**Borrón**](borron) | Dos equipos buscan sus palabras a partir de pistas de una sola palabra. Quien destapa el borrón pierde en el acto. | 4 a 20 |
+| <img src="juegos-android-code/caradura/app/assets/web/img/icon.png" width="72" alt="Icono de Caradura"> | [**Caradura**](caradura) | Faroles en la oficina: di que eres del departamento que te conviene y confía en que nadie lo dude. | 2 a 8 |
+| <img src="juegos-android-code/eco/app/assets/web/img/icon.png" width="72" alt="Icono de Eco"> | [**Eco**](eco) | Robos en bucle: cada ladrón entra en el museo mientras los anteriores repiten sus pasos. Tiene una aventura de 48 niveles. | 1 a 6 |
+| <img src="juegos-android-code/ensueno/app/assets/web/img/icon.png" width="72" alt="Icono de Ensueño"> | [**Ensueño**](ensueno) | Da una pista sobre una carta ilustrada: tiene que acertarla alguien, pero no todos. | 3 a 8 |
+| <img src="juegos-android-code/polizon/app/assets/web/img/icon.png" width="72" alt="Icono de Polizón"> | [**Polizón**](polizon) | Todos saben dónde ha atracado el barco menos el polizón. Descúbranlo con preguntas antes de que lo adivine. | 3 a 10 |
+| <img src="juegos-android-code/topera/app/assets/web/img/icon.png" width="72" alt="Icono de Topera"> | [**Topera**](topera) | Los topos cavan juntos en busca de trufas, pero alguno quiere que no lleguen. | 3 a 8 |
+| <img src="juegos-android-code/secret-hitler/res/mipmap-xxxhdpi/ic.png" width="72" alt="Icono de Secret Hitler"> | [**Secret Hitler**](secret-hitler) | Versión no oficial en español del juego de roles ocultos. | 5 a 10 |
 
 ## Instalar
 
