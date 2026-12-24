@@ -68,3 +68,7 @@ Las tipografías y bibliotecas de otras personas conservan sus propias licencias
 ### Secret Hitler
 
 El juego original es de Max Temkin, Mike Boxleiter y Tommy Maranges, con ilustraciones de Mackenzie Schubert ([secrethitler.com](https://www.secrethitler.com)). Esta adaptación no es oficial ni cuenta con su respaldo. Cambios: coloreado, traducido al español y adaptado a móvil. No se puede vender ni subir a tiendas de aplicaciones.
+
+## Uso de IA
+Se ha hecho uso de Claude para el código y la propuesta de diseños, las estrategias y las formas de juego han sido ideadas previamente, cuando no existían, por Carlos. 
+
