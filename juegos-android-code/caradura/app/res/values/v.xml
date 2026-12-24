@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Caradura</string>
+    <color name="papel">#FFD9E4EC</color>
+    <color name="fondo">#FFC6F24E</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/papel</item>
+        <item name="android:statusBarColor">#FF17181D</item>
+        <item name="android:navigationBarColor">#FF17181D</item>
+        <item name="android:colorPrimary">#FF17181D</item>
+        <item name="android:colorAccent">@color/fondo</item>
+    </style>
+</resources>

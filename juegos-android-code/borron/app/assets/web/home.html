@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Borrón</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portada.css"><style>
+:root{--dis:Bagel;--ds:22px;--sm:600 14.5px/1.2 Bricolage;--hoja:var(--paper)}
+.bot .btn,.hoja .btn,.hoja .field{border-radius:12px}
+#lg{top:calc(var(--H)*.5 - 214px);height:190px;padding-top:42px}
+#lg h1{position:relative;font:400 104px/1 Bagel;letter-spacing:-.02em}
+#lg .l1{width:258px;height:206px;left:-22px;top:-34px}#lg .l2{width:226px;height:196px;right:-20px;top:8px}
+.abre #lg .blob{animation:splat .5s cubic-bezier(.2,1.5,.4,1) both}.abre #lg .l1{animation-delay:.32s}.abre #lg .l2{animation-delay:.68s}
+@keyframes splat{from{transform:scale(0)}}
+.gota{left:50%;top:50%;width:22px;height:30px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0;margin:-15px -11px}
+.abre .gota{animation:cae .34s cubic-bezier(.6,0,1,.6) both}.abre .g1{margin-left:-95px}.abre .g2{margin-left:75px;animation-delay:.36s}
+@keyframes cae{0%{transform:translateY(-70vh);opacity:1}99%{opacity:1}100%{transform:none;opacity:0}}
+.abre #lg h1 i{animation:sello .3s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.95s + var(--i)*.06s)}
+@keyframes sello{from{transform:scale(1.7);opacity:0}}
+#ca{left:-34px;width:458px;top:calc(var(--H)*.5 + 4px);display:grid;grid-template-columns:repeat(4,1fr);gap:9px;rotate:-5deg;transform:rotate(0)}
+#ca div{position:relative;height:54px;display:grid;place-items:center;background:var(--card);border-radius:6px;box-shadow:0 2px 0 var(--line);font-weight:700;font-size:15px}
+#ca span{position:relative;z-index:2}#ca .blob{mix-blend-mode:normal;inset:-7px -6px;width:calc(100% + 12px);height:calc(100% + 14px);transition:opacity .5s;animation:splat .4s cubic-bezier(.2,1.5,.4,1)}
+#ca .k span{color:#fff}
+</style></head><body><script>if(location.hash=='#abre')document.body.className='abre'</script><div id="app"><div id="por"><div id="esc"><div id="st">
+<div id="lg"><h1>Borrón</h1></div><div class="gota g1" style="background:#FF6B1A"></div><div class="gota g2" style="background:#5636E0"></div>
+<div id="ca" class="luego" aria-hidden="true"></div>
+</div></div><div class="bot" id="bot"><p class="lema luego">Una palabra, un número y mucho cuidado con la tinta negra. Desde 4 personas.</p></div></div></div><div id="ov"></div>
+<script>var C={puerto:8767,quien:'el móvil del anfitrión',uno:'Se deja en la mesa',varios:'Uno por persona',c1:'t0',c2:'t1',alto:500,t:1900,
+creditos:['Créditos y licencia','<h2>Créditos y licencia</h2><p>Borrón © 2026 Carlos.</p><p>Reglas, textos, dibujos y código con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a>.</p><p>Pueden copiar, compartir y adaptar este juego si citan la autoría, indican los cambios, no ganan dinero con ello y usan esta misma licencia.</p><p>Tipografías Bagel Fat One y Bricolage Grotesque, con licencia SIL OFL 1.1. Códigos QR de Kazuhiko Arase, con licencia MIT.</p>']}</script>
+<script src="blob.js"></script><script src="rules.js"></script><script src="portada.js"></script>
+<script>
+letras(document.querySelector('#lg h1'));$('lg').insertAdjacentHTML('afterbegin',blob(5,'#FF6B1A','l1')+blob(9,'#5636E0','l2'));
+/* tarjetas que se van manchando */
+$('ca').innerHTML=['FARO','DRAGÓN','COMETA','ANCLA','ESPEJO','BALLENA','CASTILLO','DADO','ESCOBA','CORONA','FANTASMA','BRÚJULA'].map(function(w){return '<div><span>'+w+'</span></div>'}).join('');
+var ca=$('ca').children,cola=[],n=0,ORD=[6,1,8,3,5,10,0,7,2,9,4,11];
+function mancha(){var k=n%5==4?2:n%2,c=ca[ORD[n%12]];c.insertAdjacentHTML('afterbegin',blob(n%7+2,['#FF6B1A','#5636E0','#17181C'][k]));c.className=k?'k':'';cola.push(c);n++;
+  if(cola.length>5){var v=cola.shift(),b=v.querySelector('svg');b.style.opacity=0;v.className='';setTimeout(function(){b.remove()},500)}}
+for(var i=0;i<5;i++)mancha();adorno(1900,mancha);
+</script></body></html>

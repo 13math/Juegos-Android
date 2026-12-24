@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ensueño</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portada.css"><style>
+:root{--dis:Fraunces;--dw:600;--ds:20px;--sm:600 14.5px/1.2 Nunito;--hoja:var(--bg2)}
+.hoja .field{background:var(--bg)}.hoja .btn.alt,.bot .btn.alt{border-color:#7d7396}
+#por{background:linear-gradient(#15132A,#2B2450 58%,#5A3F6E 88%)}
+#cie{inset:0;position:absolute;pointer-events:none}#cie i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF3D6;animation:tit 3.4s ease-in-out infinite alternate}@keyframes tit{from{opacity:.15}to{opacity:.95}}
+#lu{left:50%;top:calc((var(--H) - 250px)*.5 - 132px);width:236px;height:236px;margin-left:-118px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#51477E,#3A3266 70%);box-shadow:0 0 70px 24px #6a5a9a55}
+#lu::before{content:"";position:absolute;left:46px;top:140px;width:40px;height:40px;border-radius:50%;background:#2f2857;opacity:.55;box-shadow:96px 22px 0 -8px #2f2857,70px -96px 0 -4px #2f2857}
+.abre #lu{opacity:0}#lu{transition:opacity 1s .2s}
+#lg{top:calc((var(--H) - 250px)*.5 - 48px);--dz:1.12}
+#lg h1{font:500 78px/1 Fraunces;letter-spacing:.5px;text-shadow:0 3px 22px #0d0b1a}
+.abre #lg h1 i{animation:sueno 1s ease-out both;animation-delay:calc(.35s + var(--i)*.13s)}@keyframes sueno{from{opacity:0;transform:translateY(16px);filter:blur(9px)}}
+.fug{left:-60px;top:16%;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0,#FFF3D6);opacity:0;animation:fug 9s 3s infinite}.abre .fug{animation:fug 1.3s .1s both}
+@keyframes fug{0%{opacity:0;transform:rotate(14deg)}3%{opacity:1}13%,100%{opacity:0;transform:rotate(14deg) translateX(480px)}}.abre .fug{animation-name:fug2}@keyframes fug2{0%{opacity:0;transform:rotate(14deg)}20%{opacity:1}100%{opacity:0;transform:rotate(14deg) translateX(520px)}}
+#ab{left:0;right:0;bottom:-14px;height:240px;--ly:120px}
+#ab div{position:absolute;left:50%;bottom:16px;width:132px;height:198px;margin-left:-66px;border-radius:12px;overflow:hidden;box-shadow:0 10px 26px #0009;transform-origin:50% 150%;transform:rotate(var(--r));transition:transform .9s cubic-bezier(.2,1.2,.4,1) .45s;animation:flota 4s ease-in-out infinite alternate}
+@keyframes flota{to{translate:0 -7px}}.abre #ab div{transform:rotate(0)}
+#ab img{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.1s}
+.nu{bottom:-34px;height:70px;z-index:4}.nu svg{position:absolute;left:0;width:100%;height:100%}
+.bot{padding-top:8px}#por::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--pie,280px);background:var(--bg)}#esc{z-index:2}
+</style></head><body><script>if(location.hash=='#abre')document.body.className='abre'</script><div id="app"><div id="por"><div id="cie"></div><div id="esc"><div id="st"><div class="fug"></div><div id="lu"></div>
+<div id="lg"><h1>Ensueño</h1></div><div id="ab" class="luego" aria-hidden="true"></div>
+<div class="nu full"><svg viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V34q18-22 44-10 20-26 54-8 26-18 50 4 24-16 48 0 28-24 58-4 26-16 48 4 26-18 48 0 20-8 40 8v42z" fill="#2B2450"/><path d="M0 70V48q26-20 52-4 28-22 58-2 26-16 52 2 28-22 58-2 26-16 50 2 26-20 54-2 34-16 66 4v24z" fill="#1D1A2B"/></svg></div>
+</div></div><div class="bot" id="bot"><p class="lema luego">Un juego de cartas, pistas e imaginación. De 3 a 8 personas.</p></div></div></div><div id="ov"></div>
+<script>var C={puerto:8766,quien:'el móvil del anfitrión',uno:'Se lo van pasando',varios:'Uno por persona',c1:'',c2:'',vuelve:true,alto:465,t:2300,
+creditos:['Créditos y licencia','<h2>Créditos y licencia</h2><p>Ensueño © 2026 Carlos.</p><p>Reglas, textos, dibujos y código con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a>.</p><p>Pueden copiar, compartir y adaptar este juego si citan la autoría, indican los cambios, no ganan dinero con ello y usan esta misma licencia.</p><p>Tipografías Fraunces y Nunito, con licencia SIL OFL 1.1. Códigos QR de Kazuhiko Arase, con licencia MIT.</p>']}</script>
+<script src="rules.js"></script><script src="portada.js"></script>
+<script>
+letras(document.querySelector('#lg h1'));
+function pie(){document.body.style.setProperty('--pie',$('bot').offsetHeight+'px')}pie();addEventListener('resize',pie);
+for(var h='',i=0;i<46;i++)h+='<i style="left:'+(i*61.8%100).toFixed(1)+'%;top:'+(i*37.3%62).toFixed(1)+'%;scale:'+(.5+i*7%10/10)+';animation-delay:-'+(i*.7%3.4).toFixed(1)+'s"></i>';$('cie').innerHTML=h;
+/* abanico: al fondo las de los lados, delante la del centro, que va cambiando */
+function ruta(n){return 'cards/'+(n<10?'0':'')+n+'.webp'}
+var F=[[24,-27,0],[NaN,27,1.3],[6,-13.5,.6],[NaN,13.5,2],[NaN,0,.9]],Q=[6,30,2,16,1,27,37,58,74,41,13,3,55,66],q=5;
+$('ab').innerHTML=[0,1,2,3,4].map(function(i){return '<div style="--r:'+F[i][1]+'deg;animation-delay:-'+F[i][2]*2+'s"><img alt="" src="'+ruta(Q[i])+'"></div>'}).join('');
+var D=$('ab').children,v=0,O=[4,2,3];
+adorno(3200,function(){var d=D[O[v++%3]],a=d.lastChild,m=new Image();m.alt='';m.onload=function(){d.insertBefore(m,a);requestAnimationFrame(function(){a.style.opacity=0});setTimeout(function(){a.remove()},1200)};m.src=ruta(Q[q++%Q.length])});
+</script></body></html>

@@ -1,0 +1,60 @@
+volcan|El volcán|Guía|Turista|Especialista en volcanes|Fotógrafo/a|Quien lleva los camellos|Guardaparques|Excursionista|Piloto de dron|Estudiante de geología
+guachinche|El guachinche|Dueño/a|Camarero/a|Trabajas en cocina|Cliente habitual|Turista|Inspección de sanidad|Timplista|Quien trae el vino|Quien solo quería un café
+carnaval|El carnaval|Reina o rey del carnaval|Murguero/a|Drag queen|Bailas en la comparsa|Costurero/a|Presentas la gala|Policía local|Vendes churros|Quien ha venido sin disfraz
+faro|El faro|Farero/a|Marinero/a|Vas a pescar|Pintor/a|Fantasma|Electricista|Guardacostas|Vienes en pareja|Observas aves
+observatorio|El observatorio|Astrónomo/a|Astrofísico/a|Te encargas del telescopio|Vigilante nocturno/a|Periodista|Becario/a|Fan de los ovnis|Trabajas en limpieza|Estudiante de excursión
+aeropuerto|El aeropuerto|Piloto|Tripulante de cabina|Agente de aduanas|Quien pierde el vuelo|Cargas las maletas|Trabajas en la torre de control|Dependiente/a de la tienda|Taxista|Viajas por negocios
+guagua|La guagua|Chófer|Revisor/a|Estudiante|Quien vuelve de la compra|Carterista|Turista con maleta|Músico/a callejero/a|Quien se ha dormido|Quien se ha pasado de parada
+biblioteca|La biblioteca|Bibliotecario/a|Opositor/a|Escritor/a|Peque que hace ruido|Cuentacuentos|Restauras libros|Quien ronca|Quien solo viene por el wifi|Quien devuelve un libro tarde
+peluqueria|La peluquería|Peluquero/a|Aprendiz|Barbero/a|Quien se casa hoy|Cliente de siempre|Quien quiere un cambio radical|Representante de champús|Quien espera leyendo|Peque que no para de moverse
+gimnasio|El gimnasio|Entrenador/a|Culturista|Recepcionista|Das clases de zumba|Quien va el primer día|Quien solo se hace fotos|Boxeador/a|Vendes batidos|Quien nunca limpia las máquinas
+obra|La obra|Arquitecto/a|Albañil|Gruista|Capataz|Electricista|Jubilado/a que mira|Inspector/a de trabajo|Vecino/a con dolor de cabeza|Fontanero/a
+boda|La boda|Novio/a|Suegro/a|Fotógrafo/a|Camarero/a|DJ|Quien baila demasiado|Ex de alguien|Quien lleva las arras|Quien oficia la ceremonia
+estadio|El estadio|Guardameta|Arbitras el partido|Entrenador/a|Hincha|Comentarista|Vendes pipas|Recogepelotas|Mascota del equipo|Cazatalentos
+mercadillo|El mercadillo|Vendes quesos|Frutero/a|Artesano/a|Regateas por todo|Anticuario/a|Guitarrista|Policía local|Turista|Quien vende calcetines
+museo|El museo|Director/a|Vigilante de sala|Guía|Robas obras de arte|Artista|Restaurador/a|Estudiante de arte|Coleccionista|Quien se aburre
+acuatico|El parque acuático|Socorrista|Quien vigila el tobogán|Peque sin flotador|Heladero/a|Quien cuida de los peques|Quien perdió el bañador|Taquillero/a|Adolescente en pandilla|Te encargas de las bombas
+karaoke|El karaoke|Dueño/a del local|Quien canta fatal|Estrella del barrio|Camarero/a|Técnico/a de sonido|Quien cumple años|Quien no suelta el micrófono|Gente de la oficina|Quien canta solo baladas
+castillo|El castillo|Rey o reina|Caballero o dama|Bufón/a|Trabajas en cocina|Estás en el calabozo|Arquero/a|Mago/a|Herrero/a|Mensajero/a
+granja|La granja|Granjero/a|Veterinario/a|Tractorista|Pastor/a|Espantapájaros|Quien ordeña|Vendes pienso|Peque de excursión|Haces queso
+panaderia|La panadería|Panadero/a|Pastelero/a|Repartidor/a|Cliente con prisa|Aprendiz|Quien recoge una tarta|Quien se queda charlando|Molinero/a|Celíaco/a
+cementerio|El cementerio|Enterrador/a|Viudo/a|Quien oficia el entierro|Florista|Vampiro/a|Marmolista|Médium|Guarda nocturno/a|Quien espera la herencia
+juzgado|El juzgado|Juez/a|Fiscal|Abogado/a|Acusado/a|Testigo|Formas parte del jurado|Secretario/a judicial|Dibujante|Periodista
+camping|El camping|Campista|Monitor/a|Guarda forestal|Quien no sabe montar la tienda|Quien cuenta historias de miedo|Surfista|Quien viene en autocaravana|Ciclista|Quien ha visto un oso
+esqui|La pista de esquí|Das clases de esquí|Campeón/a de eslalon|Principiante|Personal de urgencias|Quien maneja el telesilla|Snowboarder|Rescatista|Quien alquila las botas|Quien no sale de la cafetería
+plato|El plató de televisión|Presentador/a|Concursante|Regidor/a|Maquillador/a|Operas la cámara|Público con pancarta|Guionista|Vienes de estrella invitada|Director/a
+dentista|El dentista|Dentista|Higienista|Paciente con miedo|Recepcionista|Ortodoncista|Peque con caries|Vendes cepillos|Quien ha venido a acompañar|Paciente con la boca dormida
+veterinario|El veterinario|Veterinario/a|Auxiliar|Quien trae un loro|Crías perros|Quien trae un hámster|Peluquero/a canino/a|Alérgico/a a los gatos|Quien encontró una iguana|Vendes pienso
+isla|La isla desierta|Náufrago/a|Pirata|Cocinero/a del barco|Quien habla con un coco|Explorador/a|Concursante de un reality|Botánico/a|Capitán/a|Quien construye la balsa
+platanera|La platanera|Agricultor/a|Capataz|Quien corta las piñas|Conduces el camión|Te encargas del riego|Biólogo/a|Exportador/a|Lagarto|Quien resbala con una cáscara
+ascensor|El ascensor|Reparas ascensores|Vives en el quinto|Quien tiene claustrofobia|Repartes pizzas|Portero/a|Quien ha pulsado todos los botones|Quien habla del tiempo|Perro|Quien sube un sofá
+charco|El charco|Bañista|Peque con gafas de bucear|Pescas con caña|Socorrista|Quien resbala en las rocas|Cangrejo|Quien dice que no está fría|Turista con quemaduras de sol|Buceador/a
+romeria|La romería|Romero/a|Timplista|Quien lleva la carreta|Buey|Quien reparte gofio|Alcalde o alcaldesa|Bailas folclore|Quien estrena traje típico|Turista sin saber qué pasa
+teleferico|El teleférico|Operas la cabina|Quien tiene vértigo|Montañero/a|Vienes en pareja|Revisas los cables|Guía|Fotógrafo/a|Quien come pipas|Peque que no suelta el cristal
+hospital|El hospital|Cirujano/a|Enfermero/a|Paciente|Celador/a|Quien viene de visita|Bebé|Conduces la ambulancia|Hipocondríaco/a|Anestesista
+lavanderia|La lavandería|Dueño/a|Estudiante|Quien perdió un calcetín|Quien destiñó la ropa|Planchas la ropa|Turista de mochila|Reparas lavadoras|Quien lee una revista|Quien espera en pijama
+cine|El cine|Taquillero/a|Acomodador/a|Crítico/a de cine|Quien come palomitas con ruido|Proyectas la película|Quien besa en la última fila|Quien cuenta el final|Estrella de incógnito|Quien llega tarde
+heladeria|La heladería|Heladero/a|Quien no sabe qué pedir|Quien prueba todos los sabores|Quien no tolera la lactosa|Repartes los cucuruchos|Dueño/a|Quien trae a sus nietos y nietas|Turista|Quien ha tirado la bola al suelo
+correos|Correos|Cartero/a|Atiendes la ventanilla|Coleccionista de sellos|Quien ha perdido un paquete|Repartidor/a|Quien escribe cartas de amor|Guardia de seguridad|Quien se cuela en la fila|Perro que ladra a todo el mundo
+farmacia|La farmacia|Farmacéutico/a|Auxiliar|Quien no entiende la receta|Hipocondríaco/a|Quien busca pañales|Repartidor/a|Representante|Quien busca protector solar|Quien tiene mucha tos
+floristeria|La floristería|Florista|Quien está en las nubes por amor|Alérgico/a al polen|Organizas bodas|Repartidor/a|Quien olvidó un aniversario|Jardinero/a|Abeja|Quien solo pregunta precios
+taller|El taller mecánico|Mecánico/a|Aprendiz|Chapista|Quien trae el coche echando humo|Conduces la grúa|Quien discute la factura|Piloto de rally|Vendes repuestos|Perito/a del seguro
+gasolinera|La gasolinera|Trabajas en la caja|Camionero/a|Motorista|Quien se equivocó de combustible|Quien va de vacaciones|Quien compra chicles|Limpias coches|Conduces la cisterna|Quien busca el baño
+bomberos|El parque de bomberos|Jefe/a de bomberos|Quien empieza hoy|Conduces el camión|Trabajas en cocina|Quien baja por la barra|Perro dálmata|Gato|Telefonista|Peque de visita
+feria|La feria|Feriante|Quien se marea en la noria|Vendes algodón de azúcar|Quien gana todos los peluches|Pitoniso/a|Quien choca los coches de choque|Montas las atracciones|Quien busca a su peque|Adolescente en pandilla
+circo|El circo|Domador/a|Payaso/a|Trapecista|Malabarista|Presentador/a|Bala humana|Mago/a|Vendes palomitas|Quien teme a los payasos
+acuario|El acuario|Buceador/a|Biólogo/a marino/a|Cuidas a los pingüinos|Quien habla con los peces|Guía|Peque de excursión|Tiburón|Limpias los cristales|Quien tiene hambre de sushi
+cueva|La cueva|Espeleólogo/a|Arqueólogo/a|Murciélago|Guía con linterna|Geólogo/a|Quien ha perdido el camino|Quien tiene claustrofobia|Buscas un tesoro|Ermitaño/a
+piramide|La pirámide|Faraón o faraona|Momia|Arqueólogo/a|Saqueas tumbas|Pones las piedras|Sacerdote o sacerdotisa|Escriba|Turista con mucho calor|Quien ha activado la maldición
+oasis|El oasis|Nómada|Camello|Quien se muere de sed|Vendes alfombras|Guía del desierto|Quien cree que es un espejismo|Encantas serpientes|Fotógrafo/a|Piloto de rally
+globo|El globo aerostático|Piloto|Quien tiene vértigo|Quien va a pedir matrimonio|Fotógrafo/a|Meteorólogo/a|Aventurero/a|Quien lleva los prismáticos|Turista|Pájaro
+espacial|La estación espacial|Astronauta|Comandante|Turista espacial|Ingeniero/a de vuelo|Extraterrestre|Biólogo/a|Quien se marea sin gravedad|Robot|Personal médico de a bordo
+laboratorio|El laboratorio|Químico/a|Científico/a con ideas raras|Becario/a|Ratón|Quien ha roto una probeta|Inspector/a|Premio Nobel|Espía industrial|Trabajas en limpieza
+escape|El escape room|Vigilas el juego|Quien resuelve todo|Quien no entiende las pistas|Quien tiene claustrofobia|Líder del grupo|Quien pide pistas|Asustas con un disfraz|Diseñas los enigmas|Quien fuerza el candado
+encantada|La casa encantada|Fantasma|Cazafantasmas|Médium|Mayordomo o ama de llaves|Quien ha heredado la casa|Agente inmobiliario/a|Youtuber|Gato negro|Quien no cree en fantasmas
+radio|La emisora de radio|Locutor/a|Técnico/a de sonido|Oyente que llama|Cantante|Productor/a|Periodista de deportes|Das el tiempo|Quien trae el café|Tertuliano/a con mal genio
+joyeria|La joyería|Joyero/a|Quien viene a robar|Guardia de seguridad|Quien compra un anillo|Relojero/a|Millonario/a con caprichos|Tasador/a|Quien vende la joya familiar|Detective
+bolera|La bolera|Campeón/a de bolos|Quien siempre tira al canal|Quien alquila zapatos|Quien cumple años|Camarero/a|Llevas la puntuación|Reparas las máquinas|Quien se pilló un dedo|Quien viene con la empresa
+iglu|El iglú|Inuk|Explorador/a polar|Pingüino|Oso polar|Científico/a|Quien tirita|Pescas en el hielo|Fotógrafo/a|Conduces el trineo
+tren|El tren nocturno|Revisor/a|Maquinista|Quien ronca en la litera|Detective|Viajero/a con un secreto|Trabajas en el vagón restaurante|Contrabandista|Escritor/a|Quien ha perdido el billete
+teatro|El teatro|Protagonista|Apuntador/a|Director/a|Tramoyista|Quien olvida el texto|Acomodador/a|Crítico/a|Quien tose entre el público|Diseñas el vestuario

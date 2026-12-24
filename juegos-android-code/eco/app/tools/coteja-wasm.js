@@ -1,0 +1,4 @@
+const fs=require('fs');(async()=>{const mod=new WebAssembly.Module(fs.readFileSync('genera.wasm'));console.log(WebAssembly.Module.imports(mod).map(i=>i.name).join());
+const {spawnSync}=require('child_process');let ig=0,max=0;for(const [fl,v] of [[3,0],[47,0],[63,0],[127,1],[127,0]]){const nat=spawnSync('./genera',['500',fl,'14',...(v?['v']:[])],{maxBuffer:1e8}).stdout.toString().trim().split('\n');
+ for(let i=0;i<14;i++){const im={};for(const x of WebAssembly.Module.imports(mod))(im[x.module]=im[x.module]||{})[x.name]=()=>0;const e=new WebAssembly.Instance(mod,im).exports;if(e._initialize)e._initialize();const t=Date.now(),p=e.museo(500+i,fl,v);max=Math.max(max,Date.now()-t);const b=new Uint8Array(e.memory.buffer);let q=p;while(b[q])q++;const s=Buffer.from(b.slice(p,q)).toString();if(s==nat[i])ig++;else console.log('distinto',fl,i)}}
+console.log('iguales',ig,'de 70, máx ms',max)})()

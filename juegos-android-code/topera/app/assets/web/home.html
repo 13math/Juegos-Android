@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Topera</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portada.css"><style>
+:root{--dis:Tit;--ds:19px;--sm:600 14px/1.2 Rub;--hoja:var(--bg)}
+.bot .btn,.hoja .btn,.hoja .field{border-radius:12px}
+#por{background:linear-gradient(#3F8C68,var(--bg) 46%)}
+.bot{padding-top:14px}#por::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--pie,280px);background:var(--soil);transition:opacity .5s}
+.abre #por::after{opacity:0}#esc{z-index:2}
+#lg{top:calc((var(--H) - 268px)*.5 - 34px)}
+#lg h1{font:400 74px/1.25 Tit;color:var(--sun);overflow:hidden;text-shadow:0 5px 0 #1F5641;margin:0 -20px}
+.abre #lg h1 i{animation:asoma .55s cubic-bezier(.2,1.35,.4,1) both;animation-delay:calc(.15s + var(--i)*.11s)}
+@keyframes asoma{from{transform:translateY(115%)}}
+#lg::after{content:"";display:block;height:9px;width:0;margin:-8px auto 0;border-radius:9px;background:#6FBF4B;opacity:0;transition:opacity .4s}
+.abre #lg::after{width:330px;opacity:1;animation:hierba .35s both}@keyframes hierba{from{width:0}}
+.nube{background:#fff;opacity:.13;border-radius:40px;height:26px;animation:nube 26s linear infinite alternate}@keyframes nube{to{transform:translateX(60px)}}
+#tie{bottom:-2px;height:92px;background:var(--soil);z-index:3}
+#tie::before{content:"";position:absolute;left:0;right:0;top:-9px;height:16px;background:#6FBF4B;border-radius:9px}
+#tie svg{position:absolute;left:50%;margin-left:-192px;top:13px;width:384px;overflow:visible}
+.top0{overflow:hidden;z-index:2;bottom:84px}.top0 svg{display:block;width:100%;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.top0.no svg{transform:translateY(104%);transition-timing-function:ease-in}
+.abre .top0 svg{transform:translateY(104%)}
+</style></head><body><script>if(location.hash=='#abre')document.body.className='abre'</script><div id="app"><div id="por"><div id="esc"><div id="st">
+<div class="nube" style="left:26px;top:34px;width:110px"></div><div class="nube" style="left:236px;top:72px;width:86px"></div>
+<div id="lg"><h1>Topera</h1></div><div id="tp"></div>
+<div id="tie" class="full luego" style="--ly:100px"></div>
+</div></div><div class="bot" id="bot"><p class="lema luego">Caven juntos hasta las trufas. Entre ustedes hay un topillo. De 3 a 8 personas.</p></div></div></div><div id="ov"></div>
+<script>var C={puerto:8782,quien:'el móvil que creó la partida',uno:'Se lo van pasando',varios:'Uno por persona',c1:'',c2:'',alto:400,t:1700,
+creditos:['Créditos y licencia','<h2>Créditos y licencia</h2><p>Topera © 2026 Carlos.</p><p>Reglas, textos, dibujos y código con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a>.</p><p>Pueden copiar, compartir y adaptar este juego si citan la autoría, indican los cambios, no ganan dinero con ello y usan esta misma licencia.</p><p>Tipografías Chango y Rubik, con licencia SIL OFL 1.1. Códigos QR de Kazuhiko Arase, con licencia MIT.</p>']}</script>
+<script src="arte.js"></script><script src="rules.js"></script><script src="portada.js"></script>
+<script>
+letras(document.querySelector('#lg h1'));
+function pie(){document.body.style.setProperty('--pie',$('bot').offsetHeight+2+'px')}pie();addEventListener('resize',pie);
+/* topos: x, ancho, color, gesto */
+var T=[[2,82,1,''],[70,104,0,''],[208,104,3,'zz'],[306,82,6,''],[132,132,4,'mal']];
+$('tp').outerHTML=T.map(function(t,i){return '<div class="top0" style="left:'+t[0]+'px;width:'+t[1]+'px;z-index:'+(i>3?3:2)+'">'+TOPO(t[2],t[3])+'</div>'}).join('');
+var S=document.querySelectorAll('.top0'),G=['','mal','','zz'],ult=-1;
+S.forEach(function(e,i){e.firstChild.style.transitionDelay=[.55,.4,.5,.65,.75][i]+'s'});
+adorno(2100,function(){var i;do i=Math.floor(Math.random()*5);while(i==ult);ult=i;var e=S[i];e.firstChild.style.transitionDelay='0s';e.offsetWidth;e.classList.add('no');setTimeout(function(){T[i][3]=G[(G.indexOf(T[i][3])+1+Math.floor(Math.random()*3))%4];e.innerHTML=TOPO(T[i][2],T[i][3]);e.offsetWidth;e.classList.remove('no')},620)});
+/* galería iluminada hasta un derrumbe, con las trufas al otro lado (1 arriba, 2 derecha, 4 abajo, 8 izquierda) */
+function gal(m,luz){return trazo(m,K,56)+trazo(m,luz?'#F6C77D':'#A9798A',45)+trazo(m,luz?'#FFE0A3':'#B98A99',25)}
+var piedra=TUNEL('I!',1);piedra=piedra.slice(piedra.indexOf('<path d="M24 60'));
+$('tie').innerHTML='<svg viewBox="0 0 600 100">'+[gal(3,1),gal(10,1),gal(11,1),gal(10,1),gal(10,0)+piedra,META('trufas')].map(function(d,i){return '<g transform="translate('+i*100+' 0)">'+d+'</g>'}).join('')+'</svg>';
+</script></body></html>

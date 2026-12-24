@@ -1,0 +1,36 @@
+/* Portada del menú. Común a todos los juegos; los colores y la escena están en home.html */
+#app{max-width:none}
+#por{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden}
+#esc{position:relative;flex:1;min-height:0}
+/* El escenario mide 390 de ancho y --H de alto, y se escala al tamaño del móvil. --W es el ancho visible en esas mismas unidades. */
+#st{position:absolute;left:50%;top:0;width:390px;height:var(--H,520px);margin-left:-195px;transform:scale(var(--u,1));transform-origin:50% 0}
+#st>*{position:absolute}
+.full{left:calc((390px - var(--W,390px))/2);width:var(--W,390px)}
+#lg{left:0;right:0;text-align:center;z-index:5}
+#lg h1{white-space:nowrap}
+#lg h1 i{font-style:normal;display:inline-block}
+.bot{position:relative;z-index:6;flex:none;width:100%;max-width:480px;margin:0 auto;padding:4px 18px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.bot .lema{margin:0 auto 6px;max-width:330px;text-align:center;font-size:17px;text-wrap:balance}
+.bot .err{margin:0}
+.fi{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.bot .btn{margin:0;min-height:52px;padding:8px 6px;font-family:var(--dis);font-weight:var(--dw,400);font-size:var(--ds,20px);line-height:1.1}
+.bot .btn small{display:block;font:var(--sm);margin-top:3px}
+.cre{justify-self:center;font-size:15px;padding:4px 10px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+/* hoja de la wifi */
+.hoja{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;background:var(--velo,#0008);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.hoja.v{visibility:visible;opacity:1}
+.hoja .p{width:100%;max-width:520px;max-height:calc(100% - 12px);overflow-y:auto;background:var(--hoja);border-radius:22px 22px 0 0;padding:22px 20px max(18px,env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.hoja.v .p{transform:none}
+.hoja h2{font:var(--dw,400) 26px/1.1 var(--dis);margin:0 0 6px}
+.hoja h3{font-size:19px;margin:22px 0 4px}
+.hoja p.q{margin:0 0 16px}
+.hoja .btn{margin-top:12px}.hoja .row .btn{margin-top:0;width:auto;flex:none;min-width:58px}
+.hoja .row{margin-top:10px}
+/* aparición del logotipo */
+#lg{transition:transform .75s cubic-bezier(.6,0,.2,1)}
+.luego{transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1);transition-delay:calc(.25s + var(--n,0)*.08s)}
+.abre #lg{transform:translateY(var(--dy,0px)) scale(var(--dz,1));transition:none}
+.abre .luego{opacity:0;transform:translateY(var(--ly,30px));transition:none}
+.abre .bot,.abre #st{pointer-events:none}
+.espera *,.espera *::before,.espera *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){#por *,#por *::before,#por *::after{animation:none!important}#lg,.luego,.hoja,.hoja .p{transition:opacity .3s!important}}

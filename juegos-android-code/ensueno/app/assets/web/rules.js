@@ -1,0 +1,11 @@
+var RULES = '<h2>Cómo se juega</h2>'
++ '<p>Cada jugador tiene una mano de cartas ilustradas. En cada ronda, una persona hace de <b>narrador</b> y las demás intentan adivinar su carta.</p>'
++ '<h3>1. La pista</h3><p>El narrador elige una carta de su mano y da una pista sobre ella: una palabra, una frase, un título, un refrán, un sonido… Puede escribirla en el móvil o decirla en voz alta. Su carta queda boca abajo.</p>'
++ '<h3>2. Las cartas falsas</h3><p>Los demás eligen, en secreto, la carta de su mano que mejor encaje con esa pista, para despistar. Con 3 jugadores, cada uno pone dos cartas.</p>'
++ '<h3>3. La votación</h3><p>Se barajan todas y se enseñan. Cada jugador, menos el narrador, vota la que cree que es la del narrador. No se puede votar la propia.</p>'
++ '<h3>4. Los puntos</h3><p>Si <b>todos</b> o <b>nadie</b> encuentran la carta del narrador, la pista era demasiado clara o demasiado rara: el narrador no suma y los demás ganan 2 puntos.</p>'
++ '<p>Si solo <b>algunos</b> la encuentran, el narrador y quienes acertaron ganan 3 puntos.</p>'
++ '<p>Además, cada jugador (menos el narrador) gana 1 punto por cada voto que reciba su carta, hasta 3.</p>'
++ '<h3>5. Siguiente ronda</h3><p>Todos roban hasta volver a tener su mano completa y narra el siguiente. Gana quien llegue antes a los puntos acordados (30, si no se cambia). Si se acaban las cartas, gana quien vaya primero.</p>'
++ '<h3>El truco</h3><p>La mejor pista no es ni muy obvia ni muy rebuscada: tiene que acertar alguien, pero no todos.</p>'
++ '<h3>Sus fotos</h3><p>Antes de empezar pueden añadir fotos del móvil como cartas extra. Se mezclan con las ilustraciones de Ensueño, o se juega solo con ellas si hay suficientes.</p>';

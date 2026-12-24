@@ -1,0 +1,12 @@
+var RULES = '<h2>Cómo se juega</h2>'
++ '<p>El barco ha llegado a una escala. Todo el mundo sabe cuál es, menos <b>el polizón</b>, que venía escondido en la bodega. El grupo quiere descubrir quién es, y el polizón quiere averiguar dónde están.</p>'
++ '<h3>1. Los pasajes</h3><p>Cada persona mira el suyo en secreto. En él pone la escala y un papel, por si quieren responder metiéndose en él. El del polizón no dice nada de eso.</p>'
++ '<h3>2. Las preguntas</h3><p>Empieza quien diga la pantalla: elige a alguien y le hace una pregunta, por ejemplo «¿Hace falta ropa de abrigo?». Quien responde hace la siguiente pregunta a otra persona, pero no a quien le acaba de preguntar.</p><p>Con una respuesta muy clara, el polizón sabrá dónde están. Con una muy rara, pensarán que vas de polizón.</p>'
++ '<h3>3. Señalar</h3><p>Una vez por ronda, cada persona puede parar el reloj y señalar a alguien. Vota el resto, y hace falta que <b>todo el mundo esté de acuerdo</b>. Si no, el reloj sigue. Si lo están, se descubre su pasaje y la ronda termina.</p>'
++ '<h3>4. Adivinar</h3><p>Mientras corra el reloj, el polizón puede descubrirse y decir en qué escala están. Si acierta, gana. Si falla, pierde.</p>'
++ '<h3>5. Se acaba el tiempo</h3><p>Todo el mundo señala a la vez. Si la persona más señalada es el polizón, gana el grupo. Si es otra o hay empate, gana el polizón.</p>'
++ '<h3>Puntos</h3><ul><li><b>Gana el grupo:</b> 1 punto por persona, y 2 para quien empezó la votación o señaló bien al final.</li><li><b>El polizón no aparece:</b> 2 puntos para el polizón.</li><li><b>Acierta la escala, o señalan a otra persona:</b> 4 puntos para el polizón.</li></ul>'
++ '<h3>La lista de escalas</h3><p>La ve todo el mundo. Toca una para tacharla: solo cambia en tu pantalla.</p>'
++ '<h3>Con un solo móvil</h3><p>Se lo van pasando para mirar los pasajes y luego se queda en la mesa con el reloj. Las votaciones se hacen a mano alzada.</p>'
++ '<h3>Una pista para el polizón</h3><p>Se activa en los ajustes. El pasaje del polizón trae entonces una frase vaga, como «Hay agua cerca», que vale para varias escalas de la lista. El resto sabe que tiene pista, pero no cuál. En las escalas propias no hay pista.</p>'
++ '<h3>Escalas propias</h3><p>Pueden añadir sitios del grupo: la casa de alguien, el bar de siempre… No llevan papel.</p>';

@@ -1,0 +1,6 @@
+# Firmas de las apps: no publicar
+*.jks
+*.keystore
+
+build/
+__pycache__/

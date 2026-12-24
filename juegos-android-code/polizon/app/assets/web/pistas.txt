@@ -1,0 +1,26 @@
+Se está al aire libre|volcan,carnaval,obra,estadio,mercadillo,acuatico,granja,cementerio,camping,esqui,isla,platanera,charco,romeria,feria,piramide,oasis,globo
+Hay agua cerca|faro,acuatico,isla,charco,acuario,oasis
+Conviene hablar bajito|observatorio,biblioteca,museo,cementerio,juzgado,plato,hospital,cine,radio,teatro
+Se puede comer o beber algo|guachinche,boda,karaoke,panaderia,romeria,cine,heladeria,feria,bolera,tren
+Suele tocar esperar|aeropuerto,guagua,peluqueria,juzgado,dentista,veterinario,hospital,lavanderia,correos,farmacia,ascensor,feria
+Hace falta entrada|estadio,museo,acuatico,teleferico,cine,circo,acuario,escape,teatro
+Tiene más gracia de noche|carnaval,observatorio,karaoke,camping,cine,encantada,tren,teatro
+Se mueve|guagua,ascensor,teleferico,globo,espacial,tren
+Puede dar miedo|volcan,cementerio,dentista,cueva,piramide,escape,encantada,ascensor
+Se está en alto|volcan,faro,observatorio,castillo,esqui,teleferico,globo,espacial
+Hay gente con uniforme|aeropuerto,estadio,hospital,dentista,veterinario,bomberos,laboratorio,espacial,farmacia
+Hay bastante ruido|carnaval,gimnasio,obra,boda,estadio,mercadillo,karaoke,lavanderia,taller,bomberos,feria,circo,bolera,romeria
+Les gusta mucho a los peques|acuatico,granja,heladeria,feria,circo,acuario,bomberos
+La gente sale con algo comprado|mercadillo,panaderia,heladeria,farmacia,floristeria,gasolinera,joyeria
+Hace frío|esqui,cueva,iglu,heladeria
+Tiene muchos años|biblioteca,museo,castillo,cementerio,cueva,piramide,faro
+No queda cerca de casa|isla,piramide,oasis,espacial,iglu,volcan
+Puede haber animales|granja,camping,veterinario,platanera,circo,acuario,cueva,oasis,isla,romeria
+Hay poco espacio|guagua,ascensor,teleferico,globo,espacial,escape,radio,iglu,tren
+Tiene un olor muy suyo|guachinche,granja,panaderia,peluqueria,taller,gasolinera,floristeria,lavanderia,laboratorio,gimnasio
+Hay cosas de mucho valor|museo,castillo,joyeria,piramide
+Hay espejos o cristales|peluqueria,gimnasio,ascensor,joyeria,acuario,guagua,laboratorio
+Se habla con desconocidos|boda,correos,mercadillo,radio,juzgado,plato,tren
+Hay focos o luces llamativas|plato,teatro,karaoke,feria,circo,faro
+Hay máquinas|obra,taller,gasolinera,lavanderia,bolera,gimnasio,laboratorio
+Hay plantas o árboles|platanera,floristeria,camping,oasis,isla,granja,cementerio

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Polizón</string>
+    <color name="papel">#FF0B7A8C</color>
+    <color name="fondo">#FF0B7A8C</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/papel</item>
+        <item name="android:statusBarColor">#FF0C2438</item>
+        <item name="android:navigationBarColor">#FF0C2438</item>
+        <item name="android:colorPrimary">#FF0C2438</item>
+        <item name="android:colorAccent">@color/fondo</item>
+    </style>
+</resources>

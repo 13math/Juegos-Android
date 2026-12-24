@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caradura</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portada.css"><style>
+:root{--dis:Bow;--ds:18px;--sm:600 14.5px/1.2 Fig;--hoja:var(--bg)}
+#st{--h:calc((var(--H) - 112px)/2)}
+.bot .btn,.hoja .btn,.hoja .field{border-radius:12px}
+#lg{top:calc(var(--H) - 98px)}
+#lg h1{font:400 64px/1.25 Bow;overflow:hidden;margin:0 -10px;letter-spacing:-.01em}
+.abre #lg h1 i{animation:asoma .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.45s + var(--i)*.07s)}@keyframes asoma{from{transform:translateY(110%)}}
+#lg::before{content:"";position:absolute;left:14px;right:14px;top:10px;bottom:8px;border-radius:10px;background:var(--lime);opacity:0;transition:opacity .35s;transform:rotate(-2deg)}
+.abre #lg::before{opacity:1;animation:barra .4s cubic-bezier(.3,0,.2,1) both}@keyframes barra{from{transform:rotate(-2deg) scaleX(0)}}
+#lg h1{position:relative}
+#mu{top:0;height:calc(var(--h)*2);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:var(--h) var(--h)}
+#mu div{grid-column:span 2;position:relative;overflow:hidden;transition:background .3s}#mu div:nth-child(n+4){grid-column:span 3}
+#mu svg.cara{position:absolute;left:50%;bottom:0;width:calc(var(--h)*var(--k,.98));max-width:112%;margin:0;translate:-50% 0;transform:translateX(0);transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
+#mu .no svg{transform:translateY(105%)!important;transition-timing-function:ease-in!important}.abre #mu svg.cara{transform:translateY(105%)}
+.abre #mu div{transform:scaleY(0);transition:none}#mu div{transform-origin:50% 0;transition:transform .4s cubic-bezier(.3,0,.2,1),background .3s}
+</style></head><body><script>if(location.hash=='#abre')document.body.className='abre'</script><div id="app"><div id="por"><div id="esc"><div id="st">
+<div id="mu" class="full" aria-hidden="true"></div><div id="lg"><h1>Caradura</h1></div>
+</div></div><div class="bot" id="bot"><p class="lema luego">Dos cartas ocultas, unos billetes y mucho morro. De 2 a 8 personas.</p></div></div></div><div id="ov"></div>
+<script>var C={puerto:8781,quien:'el móvil que creó la partida',uno:'Se lo van pasando',varios:'Uno por persona',c1:'',c2:'',alto:410,t:1700,
+creditos:['Créditos y licencia','<h2>Créditos y licencia</h2><p>Caradura © 2026 Carlos.</p><p>Reglas, textos, dibujos y código con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a>.</p><p>Pueden copiar, compartir y adaptar este juego si citan la autoría, indican los cambios, no ganan dinero con ello y usan esta misma licencia.</p><p>Tipografías Bowlby One y Figtree, con licencia SIL OFL 1.1. Códigos QR de Kazuhiko Arase, con licencia MIT.</p>']}</script>
+<script src="arte.js"></script><script src="rules.js"></script><script src="portada.js"></script>
+<script>
+letras(document.querySelector('#lg h1'));
+/* cinco caras; de vez en cuando una se esconde y sale otra, o la carta oculta */
+var M=ORDEN.slice(),mu=$('mu');mu.innerHTML=M.map(function(k,i){return '<div style="background:'+AREAS[k].bg+';transition-delay:'+i*.07+'s">'+CARA(k)+'</div>'}).join('');
+var S=mu.children;[].forEach.call(S,function(e,i){e.firstChild.style.transitionDelay=.3+i*.09+'s'});
+function cambia(i,h,c,f){var e=S[i];e.style.transitionDelay=e.firstChild.style.transitionDelay='0s';e.offsetWidth;e.classList.add('no');setTimeout(function(){e.innerHTML=h;e.style.background=c;e.offsetWidth;e.classList.remove('no');f&&f()},380)}
+var paso=0;adorno(2600,function(){var a=paso*3%5,b=(a+2)%5;paso++;var x=M[a];M[a]=M[b];M[b]=x;
+  cambia(a,DORSO,'#17181D',function(){setTimeout(function(){cambia(a,CARA(M[a]),AREAS[M[a]].bg)},700)});setTimeout(function(){cambia(b,CARA(M[b]),AREAS[M[b]].bg)},1080)});
+</script></body></html>

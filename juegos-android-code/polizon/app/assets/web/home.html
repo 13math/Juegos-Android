@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polizón</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portada.css"><style>
+:root{--dis:Sten;--ds:23px;--sm:600 14.5px/1.2 Saira;--hoja:var(--sea)}
+.bot .btn,.hoja .btn,.hoja .field{border-radius:12px}.bot .y,.hoja .y{background:var(--sun);color:var(--ink)}
+#por{background:linear-gradient(#1593A6,var(--sea) 50%)}
+.bot{padding-top:12px}#por::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--pie,280px);background:var(--deep)}#esc{z-index:2}
+.emp{top:0;left:0;right:0;margin:0}.emp .fl{animation:onda 3.2s ease-in-out infinite alternate}.emp .fl:nth-child(2n){animation-delay:-1.6s}@keyframes onda{to{transform:rotate(-5deg)}}
+#lg{top:calc((var(--H) - 300px)*.5 + 24px)}
+#lg h1{font:400 100px/1 Sten;text-shadow:0 5px 0 #085E6D}
+.abre #lg h1 i{animation:pinta .34s ease-out both;animation-delay:calc(.75s + var(--i)*.1s)}@keyframes pinta{from{opacity:0;transform:translateY(-16px) scale(1.25)}}
+#cj{position:absolute;left:50%;top:-104px;width:96px;margin-left:-48px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s;pointer-events:none}
+.abre #cj{opacity:1;transform:none;animation:caja .55s cubic-bezier(.3,1.5,.5,1) both}@keyframes caja{from{transform:translateY(-70vh) rotate(-16deg)}}
+.oj{animation:mira 5s infinite}@keyframes mira{0%,38%{transform:none}44%,70%{transform:translateX(-7px)}76%,100%{transform:none}}
+.pa{transform-origin:50% 38px;animation:pest 3.7s infinite}@keyframes pest{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+#bq{bottom:20px;left:-8px;width:406px;z-index:2;--ly:0;transition-duration:.5s,1.2s!important}.abre #bq{transform:translateX(-430px)}
+#bq svg{display:block;width:100%;overflow:visible;transform-origin:50% 90%;animation:mece 5s ease-in-out infinite alternate}@keyframes mece{from{transform:rotate(-1.3deg) translateY(2px)}to{transform:rotate(1.3deg) translateY(-3px)}}
+.hu{animation:humo 4.5s linear infinite}.hu:nth-of-type(2){animation-delay:-1.5s}.hu:nth-of-type(3){animation-delay:-3s}@keyframes humo{from{transform:none;opacity:0}20%{opacity:.75}to{transform:translate(-46px,-74px) scale(2);opacity:0}}
+.ola{left:-400px;width:1190px;height:46px;background-repeat:repeat-x;background-size:70px 46px;animation:ola 5s linear infinite}@keyframes ola{to{transform:translateX(70px)}}
+.o1{bottom:14px;z-index:1;opacity:.6;animation-duration:8s;animation-direction:reverse}.o2{bottom:-14px;z-index:3}
+</style></head><body><script>if(location.hash=='#abre')document.body.className='abre'</script><div id="app"><div id="por"><div id="esc"><div id="st"><div id="gu"></div>
+<div id="lg"><div id="cj"></div><h1>Polizón</h1></div>
+<div class="ola o1"></div><div id="bq" class="luego"></div><div class="ola o2"></div>
+</div></div><div class="bot" id="bot"><p class="lema luego">Todo el mundo sabe dónde ha atracado el barco. Menos el polizón. De 3 a 10 personas.</p></div></div></div><div id="ov"></div>
+<script>var C={puerto:8771,quien:'el móvil que creó la partida',uno:'Se lo van pasando',varios:'Uno por persona',c1:'y',c2:'y',alto:430,t:2100,
+creditos:['Créditos y licencia','<h2>Créditos y licencia</h2><p>Polizón © 2026 Carlos.</p><p>Reglas, textos, dibujos y código con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a>.</p><p>Pueden copiar, compartir y adaptar este juego si citan la autoría, indican los cambios, no ganan dinero con ello y usan esta misma licencia.</p><p>Tipografías Saira y Saira Stencil One, con licencia SIL OFL 1.1. Códigos QR de Kazuhiko Arase, con licencia MIT.</p>']}</script>
+<script src="arte.js"></script><script src="rules.js"></script><script src="portada.js"></script>
+<script>
+letras(document.querySelector('#lg h1'));$('gu').outerHTML=EMPAVESADO.replace('class="emp"','class="emp luego"');
+function pie(){document.body.style.setProperty('--pie',$('bot').offsetHeight+2+'px')}pie();addEventListener('resize',pie);
+/* la caja del icono, con ojos que miran y parpadean */
+var CAJA='<rect x="2" y="2" width="96" height="96" rx="5" fill="#B8713F"/><path d="M7 7h86v86H7z" fill="none" stroke="#7A4526" stroke-width="9"/><path d="M16 68h68M16 81h68" stroke="#7A4526" stroke-width="4"/><path d="M16 21h68v34H16z" fill="#04101A"/><g class="pa"><circle cx="35" cy="38" r="11.5" fill="#fff"/><circle cx="65" cy="38" r="11.5" fill="#fff"/><g class="oj" fill="#0C2438"><circle cx="39" cy="38" r="5.500"/><circle cx="69" cy="38" r="5.500"/></g></g>',
+ LISA='<rect x="2" y="2" width="96" height="96" rx="5" fill="#C9854E"/><path d="M7 7h86v86H7z" fill="none" stroke="#7A4526" stroke-width="9"/><path d="M12 88L88 12" stroke="#7A4526" stroke-width="9"/>';
+$('cj').innerHTML='<svg viewBox="0 0 100 100" style="display:block;overflow:visible">'+CAJA+'</svg>';
+function cj(x,y,w,q){return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" viewBox="0 0 100 100">'+q+'</svg>'}
+var ojo='';for(var i=0;i<6;i++)ojo+='<circle cx="'+(66+i*32)+'" cy="196" r="8" fill="#8ED3F0" stroke="#fff" stroke-width="3"/>';
+$('bq').innerHTML='<svg viewBox="0 0 406 250" aria-hidden="true"><g fill="#fff"><circle class="hu" cx="112" cy="26" r="13"/><circle class="hu" cx="112" cy="26" r="13"/><circle class="hu" cx="112" cy="26" r="13"/></g>'
+ +'<path d="M88 40h46l5 62H83z" fill="#D92B22"/><path d="M86.500 58h49l1.500 16H85z" fill="#FFD23F"/><path d="M85 34h52v11H85z" fill="#0C2438"/>'
+ +'<path d="M46 128h150v36H46z" fill="#fff"/><path d="M62 96h116v34H62z" fill="#fff"/><path d="M54 92h132v8H54zM38 126h166v7H38z" fill="#0C2438"/><g fill="#0B7A8C"><rect x="74" y="106" width="22" height="15" rx="3"/><rect x="108" y="106" width="22" height="15" rx="3"/><rect x="142" y="106" width="22" height="15" rx="3"/><rect x="62" y="141" width="17" height="17" rx="8"/><rect x="94" y="141" width="17" height="17" rx="8"/><rect x="126" y="141" width="17" height="17" rx="8"/><rect x="158" y="141" width="17" height="17" rx="8"/></g>'
+ +'<path d="M344 62v104" stroke="#0C2438" stroke-width="6"/><path d="M347 62l42 13-42 13z" fill="#FFD23F"/>'
+ +cj(206,114,50,LISA)+cj(212,74,40,LISA)+cj(258,92,72,CAJA)
+ +'<path d="M14 162h380c-8 40-28 70-52 90H56c-24-22-38-52-42-90z" fill="#0C2438"/><path d="M12 158h384l-3 13H14z" fill="#fff"/><path d="M27 216h350c-9 14-20 26-35 36H56c-12-10-22-22-29-36z" fill="#D92B22"/>'+ojo+'</svg>';
+function ola(c){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 46" width="70" height="46"><path d="M0 14Q17.500-8 35 14T70 14V46H0z" fill="'+c+'"/></svg>')+'")'}
+document.querySelector('.o1').style.backgroundImage=ola('#0A6C7C');document.querySelector('.o2').style.backgroundImage=ola('#085E6D');
+</script></body></html>

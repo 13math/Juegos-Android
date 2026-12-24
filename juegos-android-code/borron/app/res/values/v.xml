@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Borrón</string>
+    <color name="papel">#FFEEF0EA</color>
+    <color name="naranja">#FFFF6B1A</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/papel</item>
+        <item name="android:statusBarColor">#FF17181C</item>
+        <item name="android:navigationBarColor">#FF17181C</item>
+        <item name="android:colorPrimary">#FF17181C</item>
+        <item name="android:colorAccent">@color/naranja</item>
+    </style>
+</resources>

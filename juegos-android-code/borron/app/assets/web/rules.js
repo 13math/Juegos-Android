@@ -1,0 +1,10 @@
+var RULES = '<h2>Cómo se juega</h2>'
++ '<p>Dos equipos, <b>Naranja</b> y <b>Violeta</b>, buscan sus palabras en el mismo tablero. En cada equipo, una persona da las pistas y las demás adivinan. Solo quienes dan pistas ven de qué color es cada palabra.</p>'
++ '<h3>1. La pista</h3><p>Quien da las pistas dice <b>una sola palabra y un número</b>: cuántas palabras del tablero tienen que ver con ella. Por ejemplo, «Granja, 3». No vale usar una palabra que siga a la vista en el tablero, ni hacer gestos o comentarios.</p>'
++ '<h3>2. Destapar</h3><p>Su equipo habla y destapa palabras de una en una. Hay que destapar al menos una.</p>'
++ '<ul><li><b>De su color:</b> pueden seguir.</li><li><b>En blanco:</b> se acaba el turno.</li><li><b>Del otro equipo:</b> se acaba el turno y le han regalado una.</li><li><b>El borrón:</b> pierden la partida en el acto.</li></ul>'
++ '<p>Pueden destapar hasta una palabra más que el número de la pista, por si les quedó alguna pendiente. También pueden pasar cuando quieran después de la primera.</p>'
++ '<h3>3. Quién gana</h3><p>El primer equipo con todas sus palabras destapadas. El que empieza tiene una palabra más.</p>'
++ '<h3>Pistas especiales</h3><p><b>0</b> quiere decir «ninguna de las nuestras tiene que ver con esto». <b>∞</b> es para no decir cuántas son. Con las dos se puede destapar sin límite.</p>'
++ '<h3>Con pocos móviles</h3><p>Con un solo móvil, se deja en la mesa y se lo pasan a quien da las pistas en cada turno. Con tres, uno puede hacer de «móvil en la mesa» para que todos toquen el tablero y los otros dos son para quienes dan las pistas.</p>'
++ '<h3>Palabras propias</h3><p>Antes de empezar pueden añadir nombres, sitios o bromas del grupo. En cada partida salen hasta 8, mezcladas con las demás.</p>';
