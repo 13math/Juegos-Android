@@ -1,27 +1,31 @@
-# Juegos de mesa para Android
+# Juegos para Android
 
-Siete juegos en español para jugar en grupo, con un solo móvil o con varios por wifi. Sin anuncios, sin cuentas y sin internet.
+Seis juegos de mesa y uno digital, en español, para jugar con un solo móvil o con varios por wifi. Sin anuncios, sin cuentas y sin internet.
 
-| | Juego | De qué va | Personas |
-|:-:|---|---|:-:|
-| <img src="juegos-android-code/borron/app/assets/web/img/icon.png" width="72" alt="Icono de Borrón"> | [**Borrón**](borron) | Dos equipos buscan sus palabras a partir de pistas de una sola palabra. Quien destapa el borrón pierde en el acto. | 4 a 20 |
-| <img src="juegos-android-code/caradura/app/assets/web/img/icon.png" width="72" alt="Icono de Caradura"> | [**Caradura**](caradura) | Faroles en la oficina: di que eres del departamento que te conviene y confía en que nadie lo dude. | 2 a 8 |
-| <img src="juegos-android-code/ensueno/app/assets/web/img/icon.png" width="72" alt="Icono de Ensueño"> | [**Ensueño**](ensueno) | Da una pista sobre una carta ilustrada: tiene que acertarla alguien, pero no todos. | 3 a 8 |
-| <img src="juegos-android-code/polizon/app/assets/web/img/icon.png" width="72" alt="Icono de Polizón"> | [**Polizón**](polizon) | Todos saben dónde ha atracado el barco menos el polizón. Descúbranlo con preguntas antes de que lo adivine. | 3 a 10 |
-| <img src="juegos-android-code/topera/app/assets/web/img/icon.png" width="72" alt="Icono de Topera"> | [**Topera**](topera) | Los topos cavan juntos en busca de trufas, pero alguno quiere que no lleguen. | 3 a 8 |
-| <img src="juegos-android-code/secret-hitler/res/mipmap-xxxhdpi/ic.png" width="72" alt="Icono de Secret Hitler"> | [**Secret Hitler**](secret-hitler) | Versión no oficial en español del juego de roles ocultos. | 5 a 10 |
+Los publico en mi web, 13math, y aquí está su código.
 
-# Juego digital
-
-ECO no es propiamente un juego de mesa, está pensado para jugarse en un dispositivo móvil.
+## Juegos de mesa
 
 | | Juego | De qué va | Personas |
 |:-:|---|---|:-:|
-| <img src="juegos-android-code/eco/app/assets/web/img/icon.png" width="72" alt="Icono de Eco"> | [**Eco**](eco) | Robos en bucle: cada ladrón entra en el museo mientras los anteriores repiten sus pasos. Tiene una aventura de 48 niveles. | 1 a 6 |
+| <img src="juegos-android-code/borron/app/assets/web/img/icon.png" width="72" alt="Icono de Borrón"> | [**Borrón**](juegos-android-code/borron) | Dos equipos buscan sus palabras a partir de pistas de una sola palabra. Quien destapa el borrón pierde en el acto. | 4 a 20 |
+| <img src="juegos-android-code/caradura/app/assets/web/img/icon.png" width="72" alt="Icono de Caradura"> | [**Caradura**](juegos-android-code/caradura) | Faroles en la oficina: di que eres del departamento que te conviene y confía en que nadie lo dude. | 2 a 8 |
+| <img src="juegos-android-code/ensueno/app/assets/web/img/icon.png" width="72" alt="Icono de Ensueño"> | [**Ensueño**](juegos-android-code/ensueno) | Da una pista sobre una carta ilustrada: tiene que acertarla alguien, pero no todos. | 3 a 8 |
+| <img src="juegos-android-code/polizon/app/assets/web/img/icon.png" width="72" alt="Icono de Polizón"> | [**Polizón**](juegos-android-code/polizon) | Todos saben dónde ha atracado el barco menos el polizón. Descúbranlo con preguntas antes de que lo adivine. | 3 a 10 |
+| <img src="juegos-android-code/topera/app/assets/web/img/icon.png" width="72" alt="Icono de Topera"> | [**Topera**](juegos-android-code/topera) | Los topos cavan juntos en busca de trufas, pero alguno quiere que no lleguen. | 3 a 8 |
+| <img src="juegos-android-code/secret-hitler/res/mipmap-xxxhdpi/ic.png" width="72" alt="Icono de Secret Hitler"> | [**Secret Hitler**](juegos-android-code/secret-hitler) | Versión no oficial en español del juego de roles ocultos. | 5 a 10 |
+
+## Juego digital
+
+Eco no es propiamente un juego de mesa: está pensado para jugarse en el móvil, a solas o en grupo.
+
+| | Juego | De qué va | Personas |
+|:-:|---|---|:-:|
+| <img src="juegos-android-code/eco/app/assets/web/img/icon.png" width="72" alt="Icono de Eco"> | [**Eco**](juegos-android-code/eco) | Robos en bucle: cada ladrón entra en el museo mientras los anteriores repiten sus pasos. Tiene una aventura de 64 niveles, museos generados al azar, retos y una tienda de objetos. | 1 a 6 |
 
 ## Instalar
 
-1. Descarga el APK del juego desde la sección **Releases** de este repositorio.
+1. Descarga el APK del juego de la carpeta [**APKs**](APKs).
 2. Ábrelo en el móvil y permite la instalación desde ese origen si Android lo pide.
 
 Hace falta Android 6 o posterior. Las versiones nuevas se instalan encima de las anteriores.
@@ -35,20 +39,21 @@ Las reglas de cada juego están dentro de la app.
 
 ## Compilar
 
-En Ubuntu o Debian:
+En Ubuntu o Debian, desde la carpeta del repositorio:
 
 ```sh
 sudo apt install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23 default-jdk
+cd juegos-android-code
 sh eco/app/compilar.sh
 ```
 
-El APK queda en `eco/app/build/`. Los demás juegos se compilan igual, cambiando la carpeta. El de Secret Hitler está en `secret-hitler/compilar.sh`.
+El APK queda en `eco/app/build/`. Los demás juegos se compilan igual, cambiando `eco` por su carpeta. Secret Hitler no tiene carpeta `app`: su script es `secret-hitler/compilar.sh` y el APK queda en `secret-hitler/build/`.
 
 Las claves de firma no están en el repositorio. Si falta `firma.jks`, el script crea una nueva, y Android no instalará ese APK encima de uno firmado con otra clave: antes hay que desinstalar el anterior.
 
 ## Cómo están hechos
 
-Cada juego es independiente: las pantallas son HTML, CSS y JavaScript, y la parte de Android y el servidor de la partida son Java. El `LEEME.md` de cada uno explica sus archivos y sus pruebas.
+Cada juego es independiente: las pantallas son HTML, CSS y JavaScript, y la parte de Android y el servidor de la partida son Java. El `LEEME.md` de cada uno explica sus archivos y sus pruebas: está en su carpeta `app`, salvo el de Secret Hitler, que está en `secret-hitler`.
 
 ## Licencia
 
