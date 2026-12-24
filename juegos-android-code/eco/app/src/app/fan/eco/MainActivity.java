@@ -4,9 +4,12 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -36,6 +39,8 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         web = new WebView(this);
         web.setBackgroundColor(0xFF15122E);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -56,6 +61,31 @@ public class MainActivity extends Activity {
         if (server != null) web.loadUrl(hostUrl("")); else if (b == null) web.loadUrl(HOME + "#abre"); else goHome(null);   // #abre: aparece el logotipo
     }
 
+    // ---------- audio: 0 si la app no está delante, 1 solo sonidos porque otra app usa el audio, 2 todo ----------
+    private volatile int audio;
+    private AudioManager am;
+    private final Handler reloj = new Handler();
+    private final AudioManager.OnAudioFocusChangeListener foco = new AudioManager.OnAudioFocusChangeListener() {
+        public void onAudioFocusChange(int c) { if (audio != 0 && c != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) pon(c == AudioManager.AUDIOFOCUS_GAIN ? 2 : 1); }
+    };
+    // Se mira al volver, antes de que Eco suene: así lo que esté sonando es de otra app, y no se la interrumpe
+    private final Runnable mira = new Runnable() { public void run() {
+        boolean libre = !am.isMusicActive()
+            && am.requestAudioFocus(foco, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+        pon(libre ? 2 : 1);
+    } };
+
+    private void pon(int n) { audio = n; if (alive) web.evaluateJavascript("window.audio&&audio(" + n + ")", null); }
+
+    @Override protected void onResume() { super.onResume(); reloj.postDelayed(mira, 400); }
+
+    @Override protected void onPause() {
+        reloj.removeCallbacks(mira);
+        pon(0);
+        am.abandonAudioFocus(foco);
+        super.onPause();
+    }
+
     @Override protected void onDestroy() {
         alive = false;
         if (lock != null && lock.isHeld()) lock.release();
@@ -64,7 +94,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    @Override public void onBackPressed() { web.evaluateJavascript("window.atras&&atras()", null); }
+    @Override public void onBackPressed() { web.evaluateJavascript("window.atrasMovil?atrasMovil():window.atras&&atras()", null); }
 
     private void goHome(String error) { home = true; web.loadUrl(error == null ? HOME : HOME + "#" + Uri.encode(error)); }
 
@@ -103,7 +133,14 @@ public class MainActivity extends Activity {
         } }).start();
     }
 
+    private SharedPreferences prefs() { return getSharedPreferences("eco", MODE_PRIVATE); }
+
     class Bridge {
+        @JavascriptInterface public int audio() { return audio; }
+        // música y sonidos, de 0 a 100, en un solo número: música * 256 + sonidos
+        @JavascriptInterface public int volumenes() { return prefs().getInt("volumenes", 100 * 256 + 100); }
+        @JavascriptInterface public void guardaVolumenes(int m, int s) { if (home) prefs().edit().putInt("volumenes", Math.max(0, Math.min(100, m)) * 256 + Math.max(0, Math.min(100, s))).apply(); }
+
         @JavascriptInterface public void crear(String name) { if (home) host(name, false); }
         @JavascriptInterface public void reanudar() { if (home) host("", true); }
         @JavascriptInterface public boolean guardada() { return home && Server.load(save()) != null; }

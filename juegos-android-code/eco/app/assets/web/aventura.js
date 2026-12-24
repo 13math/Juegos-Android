@@ -1,6 +1,6 @@
-// Modo aventura: seis capítulos de ocho museos fijos (niveles.js), un mapa con el camino y la historia entre capítulos.
-// Progreso en localStorage.eco_aventura: e, estrellas de cada nivel superado; h, escenas ya vistas
-const CAP=[['Museo de la Siesta','la aguja corta','#5b4bb0'],['Palacio de las Puertas','la aguja larga','#2f6f9f'],['Casa de los Cebos','el péndulo','#a0527e'],['Museo de la Garita','la campana','#3f63b8'],['Galería de los Mil Ojos','el engranaje','#8a4b9e'],['Museo del Tiempo','la llave','#b0733a']];
+// Modo aventura: capítulos de ocho museos fijos (niveles.js), un mapa con el camino y la historia entre capítulos.
+// Progreso en mem.eco_aventura: e, estrellas de cada nivel superado; h, escenas ya vistas
+const CAP=[['Museo de la Siesta','la aguja corta','#5b4bb0'],['Palacio de las Puertas','la aguja larga','#2f6f9f'],['Casa de los Cebos','el péndulo','#a0527e'],['Museo de la Garita','la campana','#3f63b8'],['Galería de los Mil Ojos','el engranaje','#8a4b9e'],['Museo del Tiempo','la llave','#b0733a'],['Sala de Cristal','la hora azul','#2a7f92'],['Cámara Dorada','la hora dorada','#a8842c']];
 // cada escena: [dibujo, texto]. La 0 abre la historia; la k sale al terminar el capítulo k
 const CUENTO=[
   [['torre0','En esta ciudad siempre es de noche. El reloj de la torre se paró un minuto antes de las doce, y ya nadie recuerda cuándo fue.'],
@@ -19,33 +19,55 @@ const CUENTO=[
   [['pieza6','Doña Perpetua no llamó a nadie. Miró sus vitrinas vacías, dijo que ella también echaba de menos las mañanas y te dio la llave.'],
    ['torre6','Pusiste las seis piezas y diste cuerda al reloj. Marcó las doce, después la una, y siguió andando.'],
    ['encuentro','Arriba esperaba E. Era tu primer eco, el que se quedó en la garita una noche que ya no recuerdas. Esta vez sí fuiste a buscarlo.'],
-   ['amanecer','Amanece. Los guardias se van a casa y tus ecos se despiden con la mano, todos a la vez. En tu bolsillo, el reloj sigue andando.']]];
+   ['amanecer','Amanece. Los guardias se van a casa y tus ecos se despiden con la mano, todos a la vez. En tu bolsillo, el reloj sigue andando.']],
+  [['pieza7','La hora azul estaba en un frasco, dentro de la última vitrina. Huele a lluvia y a pan recién hecho.'],
+   ['directora','Doña Perpetua jura que no fue ella: «Yo paraba el tiempo, no lo robaba. Los frascos los trajo alguien con mucha prisa».']],
+  [['pieza8','La hora dorada brillaba en su frasco. Pesaba tanto que hizo falta un eco para levantarla.'],
+   ['guardia','El ladrón de horas era el guardia de los bostezos. Solo quería que su turno acabara antes. Prometió no hacerlo más y se quedó dormido.'],
+   ['amanecer','Las dos horas volvieron a la torre. Desde entonces, en esta ciudad la noche dura lo justo, y el desayuno también.']]];
+// escenas que salen antes de empezar un nivel (contando desde 0)
+const PREVIA={48:'p7',56:'p8'};
+CUENTO.p8=[['torre6','Con la hora azul en su sitio, las noches duran un poco más. Pero el reloj todavía salta de las cinco a las siete.'],
+  ['nota','Otra nota: «Falta la hora dorada, la de justo antes del desayuno. Está en la Cámara Dorada, entre láseres y suelos que crujen. Pisa con cuidado». Firma E.']];
+CUENTO.p7=[['torre6','El reloj de la torre vuelve a andar, pero cada noche se salta una hora. Nadie sabe adónde va.'],
+  ['nota','E. dejó otra nota: «Las horas que faltan están en frascos. La primera, en una sala que no sale en los planos, detrás de un cristal». Firma E.']];
 // qué se explica antes de algunos niveles (contando desde 0): un texto y fichas de las reglas
+FI.o=[['o_paso','Con el paso extra, cuando a un ladrón se le acaban los pasos puede dar uno más. Se ofrece al terminar su turno y sirve una vez.'],['o_radio','La radio suena donde la dejas y los guardias van a mirar. En alto los llama a todos. Tócala abajo a la derecha, y sirve una vez.']];
 const LECCION={0:['Toca una casilla vecina para moverte. Llévate todas las piezas antes de que se acaben los pasos.',[[0,1]]],
   2:['Aquí no basta con un ladrón. Cuando se acaben los pasos, el tiempo vuelve atrás y entra otro. El primero se queda como eco y repite lo que hizo.',[[0,0],[0,2]]],
-  4:['',[[2,0]]],5:['Ahora también hay que salir. A cambio, hay más pasos.',[[1,0]]],8:['',[[4,0],[4,1]]],16:['',[[8,0],[8,1]]],24:['',[[32,0],[32,1]]],32:['',[[16,0],[16,1]]],35:['',[[64,0]]]};
-let av={e:{},h:[]};try{const x=JSON.parse(localStorage.eco_aventura||'null');if(x&&x.e)av={e:x.e,h:x.h||[]}}catch(e){}
-const guardaAv=()=>{try{localStorage.eco_aventura=JSON.stringify(av)}catch(e){}};
-const hecho=i=>av.e[i]!=null,siguiente=()=>{let i=0;while(i<NIVELES.length&&hecho(i))i++;return i},total=()=>Object.values(av.e).reduce((a,b)=>a+b,0);
+  4:['',[[2,0]]],12:['Una de las piezas está tan lejos que nadie puede sacarla en 14 pasos. Para este nivel te prestamos un objeto de la tienda.',[['o',0]]],
+  22:['Aquí solo pueden entrar dos ladrones, y con el guardia de ronda no les da tiempo. Para este nivel te prestamos un objeto de la tienda.',[['o',1]]],
+  5:['Ahora también hay que salir. A cambio, hay más pasos.',[[1,0]]],8:['',[[4,0],[4,1]]],16:['',[[8,0],[8,1]]],24:['',[[32,0],[32,1]]],32:['',[[16,0],[16,1]]],35:['',[[64,0]]],48:['',[[128,0],[128,1]]],50:['',[[256,0]]],52:['',[[512,0]]],56:['',[[1024,0]]],58:['',[[2048,0]]],60:['',[[4096,0]]]};
+// Cada capítulo pide PIDE estrellas normales por cada capítulo anterior, sumadas entre todos. c: el último capítulo ya abierto, que no se vuelve a cerrar
+const PIDE=14;
+let av={e:{},h:[],p:{},c:0}; // p: niveles con la cuarta estrella, tres estrellas sin usar objetos
+try{const x=JSON.parse(mem.eco_aventura||'null');if(x&&x.e)av={e:x.e,h:x.h||[],p:x.p||Object.fromEntries(Object.keys(x.e).filter(i=>x.e[i]==3).map(i=>[i,1])),c:x.c??-1}}catch(e){}
+const guardaAv=()=>{try{mem.eco_aventura=JSON.stringify(av)}catch(e){}};
+const hecho=i=>av.e[i]!=null,siguiente=()=>{let i=0;while(i<NIVELES.length&&hecho(i))i++;return i},total=()=>Object.values(av.e).reduce((a,b)=>a+b,0)+Object.keys(av.p).length;
+const normales=()=>Object.values(av.e).reduce((a,b)=>a+b,0),faltan=k=>k<=av.c?0:Math.max(0,PIDE*k-normales());
+if(av.c<0)av.c=Math.min(CAP.length-1,siguiente()>>3); // quien ya jugaba conserva lo que tenía abierto
+// la 2.5 cambió estos niveles: si se había visto la solución del anterior, no cuenta para el nuevo
+try{if(!mem.eco_niv25){mem.eco_niv25=1;const c=[3,4,6,7,9,10,11,12,13,14,15,23,28,49,51,53,58,59,60,63].map(n=>'aventura-'+n);mem.eco_vistas=JSON.stringify(JSON.parse(mem.eco_vistas||'[]').filter(x=>!c.includes(x)))}}catch(e){}
 const lecciones={};
 function para(){pedido++;if(pz){clearInterval(pz.r);pz=null}g=null;anim=null}
 // ---------- mapa ----------
 const PASO=88,CAB=96,posX=i=>50+30*Math.sin(i*.95+.4);
 function aventura(){modo='solo';if(!av.h.includes(0))return cuento(0,()=>mapa());mapa()}
-function mapa(foco){para();const s=siguiente(),alto=8*PASO+CAB;
-  const caps=CAP.map((c,k)=>{const y=j=>alto-CAB-(j+.5)*PASO+CAB,abierto=s>=k*8,fin=hecho(k*8+7);let d='';for(let j=-.5;j<=7.5;j+=.125)d+=(d?'L':'M')+posX(k*8+j).toFixed(2)+' '+y(j).toFixed(1);
+function mapa(foco){para();const s=siguiente(),ks=Math.min(CAP.length-1,s>>3),fa=faltan(ks);if(!fa&&ks>av.c){av.c=ks;guardaAv();Sonido.boton('cerrojo','entra',.25)}const alto=8*PASO+CAB;
+  const caps=CAP.map((c,k)=>{const y=j=>alto-CAB-(j+.5)*PASO+CAB,abierto=s>=k*8&&!(fa&&k==ks),fin=hecho(k*8+7);let d='';for(let j=-.5;j<=7.5;j+=.125)d+=(d?'L':'M')+posX(k*8+j).toFixed(2)+' '+y(j).toFixed(1);
     return`<section style="height:${alto}px;--z:${c[2]}"><svg viewBox="0 0 100 ${alto}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
-      <button class="cap" ${fin?`data-h="${k+1}"`:'disabled'}><img alt="" src="${imgParte(k+1,fin)}"><span><b>${c[0]}</b><small>${fin?'Tienes '+c[1]+'. Ver la escena':abierto?'Aquí está '+c[1]:'Capítulo '+(k+1)}</small></span></button>
-      ${[0,1,2,3,4,5,6,7].map(j=>{const i=k*8+j,e=av.e[i];return`<button class="nv${e!=null?' ok':i==s?' ya':''}" data-l="${i}" ${i>s?'disabled':''} style="left:${posX(i).toFixed(2)}%;top:${y(j)}px" aria-label="Nivel ${i+1}${e!=null?', '+e+' de 3 estrellas':i>s?', bloqueado':''}">${i==s?`<img alt="" src="${icono('ladron')}">`:''}<span>${i+1}</span>${e!=null?`<em>${'<b>★</b>'.repeat(e)}${'<i>★</i>'.repeat(3-e)}</em>`:''}</button>`}).join('')}</section>`}).reverse().join('');
-  $('capa').className='v ini mapa';$('capa').innerHTML=`<div class="mc"><h2>Aventura</h2><span>${total()} <b>★</b> de ${NIVELES.length*3}</span></div><div class="rol" id="ruta">${caps}<button class="cap pro" data-h="0"><span><b>Así empezó</b><small>Ver el principio de la historia</small></span></button></div><button class="b s" data-a="ini"><span class="t">Volver</span></button>`;
+      <button class="cap" ${fin?`data-h="${k+1}"`:'disabled'}><img alt="" src="${imgParte(k+1,fin)}"><span><b>${c[0]}</b><small>${fin?'Tienes '+c[1]+'. Ver la escena':abierto?'Aquí está '+c[1]:s>=k*8?`Cerrado. Te ${fa==1?'falta 1 estrella':`faltan ${fa} estrellas`}`:`Capítulo ${k+1}${faltan(k)?`, pide ${PIDE*k} ★`:''}`}</small></span></button>
+      ${[0,1,2,3,4,5,6,7].map(j=>{const i=k*8+j,e=av.e[i];return`<button class="nv${e!=null?' ok':i==s?fa?' cie':' ya':''}" data-l="${i}" ${i>s?'disabled':''} style="left:${posX(i).toFixed(2)}%;top:${y(j)}px" aria-label="Nivel ${i+1}${e!=null?', '+(e+(av.p[i]?1:0))+' de 4 estrellas':i>s?', bloqueado':''}">${i==s&&!fa?`<img alt="" src="${icono('ladron')}">`:''}<span>${i+1}</span>${e!=null?`<em>${'<b>★</b>'.repeat(e)}${'<i>★</i>'.repeat(3-e)}${av.p[i]?'<u>★</u>':''}</em>`:i==s&&fa?`<em>${fa==1?'Falta':'Faltan'} ${fa} <b>★</b></em>`:''}</button>`}).join('')}</section>`}).reverse().join('');
+  $('capa').className='v ini mapa';$('capa').innerHTML=`<div class="mc"><h2>Aventura</h2><button data-a="tiendaM" aria-label="Tienda"><span>${normales()} <b>★</b> ${Object.keys(av.p).length} <u>★</u></span><img alt="" src="${icono('o_'+(objeto()||'tienda'))}"></button></div><div class="rol" id="ruta">${caps}<button class="cap pro" data-h="0"><span><b>Así empezó</b><small>Ver el principio de la historia</small></span></button></div><button class="b s" data-a="ini"><span class="t">Volver</span></button>`;
   const e=document.querySelector(`[data-l="${Math.min(foco??s,NIVELES.length-1)}"]`),r=$('ruta');r.scrollTop=e.parentNode.offsetTop+e.offsetTop-r.clientHeight*.6}
 // ---------- nivel ----------
-function nivel(i){para();modo='solo';const m={...NIVELES[i],id:'aventura-'+(i+1),num:i};g={av:i,m,niv:'aventura',jug:[],act:0,t0:0,max:m.par+2,fase:'pausa',t:0};cierra();entra();
-  const l=LECCION[i];if(l&&!hecho(i)&&!lecciones[i]){lecciones[i]=1;g.fase='pausa';pinta();panel(`<h2>Nivel ${i+1}</h2><div class="rol">${l[0]?`<p style="margin-bottom:12px">${l[0]}</p>`:''}<div class="fi">${l[1].map(([a,b])=>FI[a][b]).map(f=>`<img alt="" src="${icono(f[0])}"><p>${f[1].replace(/ (Al elegir nivel|En Difícil) .*/,'')}</p>`).join('')}</div></div><button class="b" data-a="ya"><span class="t">Empezar</span></button>`)}}
-function ganaAv(){const i=g.av,v=yaVista(g.m.id),n=g.jug.length,e=v?0:Math.max(1,3-Math.max(0,n-g.m.par)),ult=i%8==7;av.e[i]=Math.max(e,av.e[i]||0);guardaAv();
-  panel(`<h2>¡Museo vacío!</h2>${estrellas(n,g.m,v)}<p>${elogio(n,g.m)}${v?' Ya habías visto la solución, así que no da estrellas.':''}${ult?` Y además encontraste ${CAP[i>>3][1]}.`:''}</p><div class="fila"><button class="b s" data-a="mis"><span class="t">Repetir</span></button><button class="b" data-a="avsig"><span class="t">${ult?'Seguir':'Siguiente'}</span></button></div><button class="b s" data-a="mapa"><span class="t">Mapa</span></button>`)}
+function nivel(i){const pr=PREVIA[i];if(pr&&!av.h.includes(pr))return cuento(pr,()=>nivel(i));para();modo='solo';const m={...NIVELES[i],id:'aventura-'+(i+1),num:i};g={av:i,m,m0:m,T0:m.T,ob:m.o||cosa(),pres:!!m.o,nor:norma(m,i),qui:0,niv:'aventura',jug:[],act:0,t0:0,max:m.mx||m.par+2,fase:'pausa',t:0};if(vetado(g.ob))g.ob='';cierra();entra();avisa();
+  const l=LECCION[i];if(l&&(m.o||!hecho(i))&&!lecciones[i]){lecciones[i]=1;g.fase='pausa';pinta();panel(`<h2>Nivel ${i+1}</h2><div class="rol">${l[0]?`<p style="margin-bottom:12px">${l[0]}</p>`:''}<div class="fi">${l[1].map(([a,b])=>FI[a][b]).map(f=>`<img alt="" src="${icono(f[0])}"><p>${f[1].replace(/ (Al elegir nivel|En Difícil) .*/,'')}</p>`).join('')}</div></div><button class="b" data-a="ya"><span class="t">Empezar</span></button>`)}}
+function ganaAv(){const i=g.av,v=yaVista(g.m.id),n=g.jug.length,e=cuantas(n,g.m,v),ult=i%8==7,a0=amarillas(),z0=azules();av.e[i]=Math.max(e,av.e[i]||0);if(e==3&&sinObj())av.p[i]=1;guardaAv();
+  panel(`<h2>¡Museo vacío!</h2>${estrellas(n,g.m,v,sinObj())}<p>${elogio(n,g.m)}${v?' Ya habías visto la solución, así que da dos estrellas como mucho.':''}${ult?` Y además encontraste ${CAP[i>>3][1]}.`:''}${pistaSin(e)}${ganado(a0,z0)}</p><div class="fila"><button class="b s" data-a="mis"><span class="t">Repetir</span></button><button class="b" data-a="avsig"><span class="t">${ult?'Seguir':'Siguiente'}</span></button></div><button class="b s" data-a="mapa"><span class="t">Mapa</span></button>`)}
 function sigueAv(){const i=g.av,k=(i>>3)+1;if(i%8==7)return av.h.includes(k)?mapa(i+1):cuento(k,()=>mapa(i+1));nivel(i+1)}
-function avBoton(b){const d=b.dataset;if(d.l){nivel(+d.l);return true}if(d.h){const k=+d.h;cuento(k,()=>mapa(k?k*8-1:0));return true}
+function cerrado2(k){const f=faltan(k);panel(`<h2>${CAP[k][0]}</h2><p>Este capítulo pide ${PIDE*k} estrellas de la aventura y tienes ${normales()}. Te ${f==1?'falta una':'faltan '+f}.</p><p>Repite niveles anteriores con menos ladrones para ganar más. Las azules y lo que gastes en la tienda no cuentan aquí.</p><button class="b" data-a="mapa"><span class="t">Volver al mapa</span></button>`)}
+function avBoton(b){const d=b.dataset;if(d.l&&faltan(+d.l>>3)){$('capa').className='v';cerrado2(+d.l>>3);return true}if(d.l){nivel(+d.l);return true}if(d.h){const k=+d.h;cuento(k,()=>mapa(k?k*8-1:0));return true}
   const F={av:aventura,avsig:sigueAv,mapa:()=>mapa(g?g.av:null),sigC:()=>cu.pasa(),finC:()=>cu.fin()};if(F[d.a]){F[d.a]();return true}return false}
 // ---------- historia ----------
 let cu=null;
@@ -57,7 +79,8 @@ function parte(q,k,on){q.lineWidth=.06;q.lineCap=q.lineJoin='round';q.strokeStyl
   if(k==3){q.beginPath();q.rect(-.035,-.46,.07,.6);f();q.beginPath();q.arc(0,.24,.2,0,TAU);f()}
   if(k==4){q.beginPath();q.arc(0,.33,.08,0,TAU);f();q.beginPath();q.moveTo(-.36,.28);q.quadraticCurveTo(-.24,.16,-.24,-.08);q.quadraticCurveTo(-.22,-.36,0,-.38);q.quadraticCurveTo(.22,-.36,.24,-.08);q.quadraticCurveTo(.24,.16,.36,.28);q.closePath();f()}
   if(k==5){q.beginPath();for(let i=0;i<32;i++){const r=i%4<2?.42:.31,a=i/32*TAU;q.lineTo(Math.cos(a)*r,Math.sin(a)*r)}q.closePath();f();q.beginPath();q.arc(0,0,.13,0,TAU);q.fillStyle=on?'#28224f':'#0000';f()}
-  if(k==6){q.beginPath();q.arc(0,-.24,.19,0,TAU);f();q.beginPath();q.rect(-.045,-.05,.09,.5);f();q.beginPath();q.rect(.045,.2,.15,.07);q.rect(.045,.34,.15,.07);f()}q.setLineDash([])}
+  if(k==6){q.beginPath();q.arc(0,-.24,.19,0,TAU);f();q.beginPath();q.rect(-.045,-.05,.09,.5);f();q.beginPath();q.rect(.045,.2,.15,.07);q.rect(.045,.34,.15,.07);f()}
+  if(k>6){q.beginPath();q.moveTo(-.12,-.34);q.lineTo(-.12,-.14);q.quadraticCurveTo(-.32,-.02,-.32,.18);q.quadraticCurveTo(-.32,.42,0,.42);q.quadraticCurveTo(.32,.42,.32,.18);q.quadraticCurveTo(.32,-.02,.12,-.14);q.lineTo(.12,-.34);q.closePath();if(on)q.fillStyle=k==7?'#5fb8ff':'#ffd84d';f();q.beginPath();q.rect(-.17,-.45,.34,.12);if(on)q.fillStyle='#c98b4a';f();if(on){q.strokeStyle='#fff';q.lineWidth=.045;q.beginPath();q.arc(0,.14,.15,0,TAU);q.moveTo(0,.05);q.lineTo(0,.14);q.lineTo(.07,.18);q.stroke()}}q.setLineDash([])}
 const imgs={};function imgParte(k,on){const c=k+(on?'s':'n');if(imgs[c])return imgs[c];const e=document.createElement('canvas');e.width=e.height=132;const q=e.getContext('2d');q.translate(66,66);q.scale(120,120);parte(q,k,on);return imgs[c]=e.toDataURL()}
 function torre(q,x,y,u,n,t){q.save();q.translate(x,y);q.scale(u,u);q.fillStyle='#4a3f86';q.fillRect(-1.5,-7,3,7);q.fillStyle='#5b4fa0';q.fillRect(-1.5,-7,.5,7);q.fillStyle='#362d68';q.fillRect(-1.75,-7.15,3.5,.3);q.fillRect(-1.15,-8.5,.25,1.4);q.fillRect(.9,-8.5,.25,1.4);q.fillStyle='#ff6b8b';poli(q,[[-1.7,-8.4],[1.7,-8.4],[0,-10.2]]);q.fill();
   const p=(k,X,Y,s,a=0)=>{q.save();q.translate(X,Y);q.rotate(a);q.scale(s,s);parte(q,k,n>=k);q.restore()},vivo=n>=6;

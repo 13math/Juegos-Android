@@ -1,4 +1,4 @@
-// Un solo móvil, tocando la pantalla. Uso (desde la raíz): node test/local.js ancho alto facil|normal|dificil|sinsalida|relevo|rescate|solucion|duelo [puzle 0-2]
+// Un solo móvil, tocando la pantalla. Uso (desde la raíz): node test/local.js ancho alto facil|normal|dificil|vitrina|sensor|ventana|laser|pesada|cruje|sinsalida|relevo|rescate|solucion|duelo [puzle 0-2]
 const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs');const[,,w,h,parte,puz]=process.argv;fs.mkdirSync('build/cap',{recursive:true});
 (async()=>{const b=await chromium.launch(),errs=[];const p=await(await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:2,hasTouch:true,isMobile:true})).newPage();p.setDefaultTimeout(15000);
 p.on('pageerror',e=>errs.push(e.stack.slice(0,300)));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
@@ -7,18 +7,18 @@ const sh=async n=>{await p.screenshot({path:`build/cap/local${w}_${n}.png`});con
 const listo=()=>p.waitForFunction(()=>!anim&&(g.fase=='juega'||g.fase=='pausa'));
 if(parte=='facil'){await sh('inicio');await p.click('[data-a=q]');await sh('ayuda');await p.evaluate(()=>document.querySelector('.rol').scrollTop=9999);await sh('ayuda2');await p.click('[data-a=ini]')}
 let hecho={};
-const puzle=async()=>{if(puz!=null)await p.evaluate(k=>{const r=Math.random;let u=0;Math.random=()=>u++?r():(+k+.5)/3},puz);await p.click('#sab');const id=await p.evaluate(()=>pz.id);await p.waitForTimeout(150);await sh('puzle'+id);
+const puzle=async()=>{if(puz!=null)await p.evaluate(k=>{const r=Math.random;let u=0;Math.random=()=>u++?r():(+k+.5)/3},puz);await p.click('#sab');if(await p.isVisible('[data-s=f]')){await sh('panel_vitrina');await p.click('[data-s=f]')}if(!await p.evaluate(()=>!!pz))return;const id=await p.evaluate(()=>pz.id);await p.waitForTimeout(150);await sh('puzle'+id);
   if(id==0){await p.waitForFunction(()=>pz.listo);for(const k of await p.evaluate(()=>pz.sol))await p.click(`#pz button:nth-child(${k+1})`)}
   if(id==1)for(const k of await p.evaluate(()=>pz.sol))await p.click(`#pz button:nth-child(${k+1})`);
-  if(id==2)for(let i=0;i<2;i++)await p.evaluate(()=>new Promise(r=>(function f(){const q=pz.pos(),z=pz.zona();if(q>z+.03&&q<z+.15){document.querySelector('#pz button').click();r()}else requestAnimationFrame(f)})()));hecho[id]=1};
-const paso=async d=>{const t=await p.evaluate(()=>g.t);if(d==4)await p.click('#esp');else if(d==5)await puzle();
+  if(id==2)for(let i=0;i<2;i++)await p.evaluate(()=>new Promise(r=>(function f(){const q=pz.pos(),z=pz.zona();if(q>z+.03&&q<z+.15){document.querySelector('#pz button').click();r()}else requestAnimationFrame(f)})()));if(id==3)for(let i=0;i<4;i++)await p.evaluate(()=>new Promise(r=>(function f(){if(Math.abs(pz.pos()-.5)<.08){document.querySelector('#pz .b').click();setTimeout(r,60)}else requestAnimationFrame(f)})()));hecho[id]=1};
+const paso=async d=>{const t=await p.evaluate(()=>g.t);if(d==4)await p.click('#esp');else if(d==5||d==8)await puzle();else if(d==10){await p.click('#sab');await p.click('[data-s="10"]')}
  else{const q=await p.evaluate(d=>{const c=vecino(g.fr[g.t].ls[uno()].c,d),r=cv.getBoundingClientRect();return[r.left+cx(c),r.top+cy(c)]},d);await p.touchscreen.tap(...q)}
  await p.waitForFunction(t=>g.t>t||g.fase!='juega'&&g.fase!='puzle',t)};
 const corre=async(mv,foto)=>{for(let k=0;k<mv.length;k++){await listo();if(await p.evaluate(()=>g.fase!='juega'||g.t>=g.m.T))break;await paso(mv[k]);if(foto&&k==5){await listo();await sh(foto)}}await p.waitForSelector('#capa .p',{timeout:25000})};
 const entiende=async()=>{await p.waitForFunction(()=>g&&g.fr&&(document.querySelector('.fi')||g.fase=='juega'));if(await p.$('.fi')){await sh('nuevo_'+parte);await p.click('[data-a=ya]')}};
 // busca un código cuyo museo cumpla algo y lo juega escribiéndolo
 const juega=async(niv,fl,cond)=>{const c=await p.evaluate(async([fl,cond])=>{const f=new Function('m','return '+cond);for(;;){const m=await fabrica(azar(fl,false),0);if(f(m))return m.id}},[fl,cond]);await p.click('[data-m=solo]');if(parte=='sinsalida')await p.click('[data-a=salida]');if(/facil|sinsalida/.test(parte))await sh('niveles_'+parte);await p.fill('#sem',c);await p.click(`[data-n=${niv}]`);await entiende();const v=await p.evaluate(()=>g.m.id);if(v!=c)errs.push(['código',c,v])};
-if(/facil|normal|dificil|sinsalida/.test(parte)){await juega(parte=='sinsalida'?'normal':'facil',{facil:3,normal:47,dificil:127,sinsalida:46}[parte],parte=='sinsalida'?'m.par>1&&!m.X.length':parte=='dificil'?'m.K.some(k=>k.g!=null)&&m.sol.some(s=>s.includes(5))':'m.par>1');
+if(/facil|normal|dificil|sinsalida|vitrina|sensor|ventana|laser|pesada|cruje/.test(parte)){await juega(parte=='sinsalida'?'normal':'facil',{facil:3,normal:47,dificil:127,sinsalida:46,vitrina:131,sensor:271,ventana:519,laser:1039,pesada:2063,cruje:4099}[parte],parte=='sinsalida'?'m.par>1&&!m.X.length':parte=='dificil'?'m.K.some(k=>k.g!=null)&&m.sol.some(s=>s.includes(5))':/vitrina|ventana/.test(parte)?'m.par>1&&m.sol.some(s=>s.includes(8))':'m.par>1');
  const sol=await p.evaluate(()=>g.m.sol);for(let i=0;i<sol.length;i++){await corre(sol[i],i==sol.length-1?parte:'');if(i<sol.length-1){if(!i)await sh(parte+'_panel');await p.click('[data-a=sig]')}}
  await sh('gana_'+parte);const r=await p.textContent('.p h2'),e=await p.$$eval('.es b',x=>x.length);if(!r.includes('vacío')||e!=3)errs.push(['no gana',r,e]);await p.click('#capa [data-a=otro]');await p.waitForFunction(()=>g.jug.length==1&&!g.t);if(parte=='sinsalida'&&await p.evaluate(()=>g.m.X.length||g.m.fl!=46))errs.push('sigue la salida');await listo()}
 if(parte=='rescate'){ // el primero se deja pillar, el segundo lo libera y el primero sigue

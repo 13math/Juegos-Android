@@ -46,7 +46,7 @@ public class Game implements Serializable {
     /** equipo: un atraco entre todos · reto: el duelo, cada quien el mismo museo por su cuenta */
     String mode = "equipo";
     String level = "facil", museum = "";
-    int custom = 127, act, pend = -1, pendFrom;   // act: ladrón que mueve; pend: ladrón liberado que aún debe jugar
+    int custom = 8191, act, pend = -1, pendFrom;   // act: ladrón que mueve; pend: ladrón liberado que aún debe jugar
     boolean exit = true;                         // hay que salir con el botín
     boolean sol, seen;                           // se está viendo la solución; ya se vio en este museo
     int max, first, round, turn;   // turn cambia con cada intento de ladrón
@@ -135,7 +135,7 @@ public class Game implements Serializable {
             JSONArray l = a.optJSONArray("mov");
             ArrayList<String> mov = new ArrayList<String>();
             for (int i = 0; l != null && i < l.length(); i++) {
-                need(i < 8 && l.optString(i).matches("[0-7]{0," + STEPS + "}"), "Movimiento no válido.");
+                need(i < 8 && l.optString(i).matches("[0-9a-z]{0," + STEPS + "}"), "Movimiento no válido.");
                 mov.add(l.optString(i));
             }
             me.mov.clear(); me.mov.addAll(mov);
@@ -154,7 +154,7 @@ public class Game implements Serializable {
         if (k.equals("mov") || k.equals("fin")) {
             need(phase.equals("play") && mine, "No es tu turno.");
             String m = a.optString("mov");
-            need(m.matches("[0-7]{0," + STEPS + "}"), "Movimiento no válido.");
+            need(m.matches("[0-9a-z]{0," + STEPS + "}"), "Movimiento no válido.");
             cur().mov = m;
             if (k.equals("fin")) {
                 phase = a.optBoolean("all") ? "over" : "res";

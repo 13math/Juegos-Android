@@ -8,7 +8,7 @@ const corte=t=>{$('red').hidden=!t;$('red').textContent=t||''};
 let tA=0;const aviso2=t=>{corte(t);clearTimeout(tA);tA=setTimeout(()=>corte(''),3500)};
 const orden=o=>pide('act',{turn:Z?Z.turn:0,...o}).catch(e=>aviso2(e.code?e.message:'No hay conexión con el móvil principal.'));
 // los pasos se mandan de uno en uno; si la red falla, se insiste con lo último
-function manda(){cola2={a:'mov',turn:g.turno,mov:g.jug[uno()].mov.join('')};suelta()}
+function manda(){cola2={a:'mov',turn:g.turno,mov:aTexto(g.jug[uno()].mov)};suelta()}
 function suelta(){if(enviando||!cola2)return;const o=cola2;cola2=null;enviando=true;pide('act',o).then(()=>{enviando=false;suelta()},e=>{enviando=false;if(!e.code){cola2=cola2||o;setTimeout(suelta,900)}else if(e.code==400&&o.a=='fin')aviso2(e.message)})}
 function escucha(id){if(!tok||id!=vuelta)return;pide('poll?v='+(Z?Z.v:0),null,16000).then(s=>{if(id!=vuelta)return;if($('red').textContent.startsWith('Sin con'))corte('');Z=s;aplica();escucha(id)},e=>{if(id!=vuelta)return;
   if(e.code==403){tok=null;Z=null;g=null;guarda(TK,null);errU=e.message;entrada();return}corte('Sin conexión con el móvil principal. Reintentando…');setTimeout(()=>escucha(id),1200)})}
@@ -34,7 +34,7 @@ async function arranca(){if(creando)return;creando=true;const tx=$('sem')?$('sem
 // ---------- partida ----------
 const textoRed=n=>`<span class="mu">Ladrón ${n+1} de ${Z.max}</span><span>, se puede con ${g.m.par}</span>`;
 function carga(){const m=Z.museum,ac=actual(),yo=ac.who==Z.me,vivo=yo&&Z.phase=='play';
-  g={red:true,m,nom:Z.players.map(p=>p.name),jug:Z.thieves.map(t=>({mov:t.mov.split('').map(Number),de:Z.players.findIndex(p=>p.id==t.who)})),ronda:Z.round,turno:Z.turn,act:Z.act,t0:ac.from,mio:yo,max:Z.max,t:ac.from,fase:vivo?'juega':'mira',visto:false};
+  g={red:true,m,nom:Z.players.map(p=>p.name),jug:Z.thieves.map(t=>({mov:aMov(t.mov),de:Z.players.findIndex(p=>p.id==t.who)})),ronda:Z.round,turno:Z.turn,act:Z.act,t0:ac.from,mio:yo,max:Z.max,t:ac.from,fase:vivo?'juega':'mira',visto:false};
   const mov=g.jug[uno()].mov;if(!vivo)mov.length=Math.min(mov.length,ac.from);g.fr=simula(m,g.jug);if(vivo)g.t=mov.length;cola=null;cierra();pinta();
   if(!novedades(vivo?'teToca':'mirar')&&vivo)teToca();
   if(vivo&&(g.t==m.T||fuera()||g.fr[g.t].ls[uno()].preso)){cierra();g.fase='sigue';sigue()}}
@@ -47,12 +47,12 @@ function aplica(){if(!Z)return;if(Z.phase=='lobby'){if(pz){clearInterval(pz.r);p
   if(g.acabado&&Z.phase!='play'){if(g.visto!=Z.phase){g.visto=Z.phase;if(Z.phase=='res')resumen();else{ocupado=true;g.fin=g.t;const f=()=>{ocupado=false;resumen();aplica()};Z.sol?solucion(f):peli(f)}}else if(g.fase=='pausa')resumen()}
   const c=P(actual().who),k=Z.turn+c.id;if(soy()&&c.on===false&&Z.phase=='play'&&c.id!=Z.me&&avisado!=k){avisado=k;dudas(`<h2>${esc(c.name)} se desconectó</h2><p>Puedes esperar a que vuelva o pasar su turno.</p><div class="fila"><button class="b s" data-b="no"><span class="t">Esperar</span></button><button class="b" data-b="skip"><span class="t">Pasar turno</span></button></div>`)}else if(c.on!==false&&avisado==k){avisado='';cierra2()}}
 // quien mira sigue los pasos de quien juega
-function persigue(){if(!g||ocupado||anim||g.fase!='mira'||g.turno!=Z.turn)return;const nu=actual().mov.split('').map(Number),mv=g.jug[uno()].mov;let c=0;while(c<nu.length&&c<mv.length&&nu[c]==mv[c])c++;
+function persigue(){if(!g||ocupado||anim||g.fase!='mira'||g.turno!=Z.turn)return;const nu=aMov(actual().mov),mv=g.jug[uno()].mov;let c=0;while(c<nu.length&&c<mv.length&&nu[c]==mv[c])c++;
   if(g.t>c)return anda(g.t,g.t-1,110,()=>{pinta();persigue()});
   if(mv.length!=nu.length||c<nu.length){mv.splice(0,mv.length,...nu);g.fr=simula(g.m,g.jug)}
   if(g.t<nu.length)return anda(g.t,g.t+1,190,()=>{pinta();persigue()});
   if(Z.phase!='play'){g.fase='sigue';sigue()}}
-function finRed(){g.fase='pausa';g.acabado=true;pinta();const f=g.fr[g.t];if(g.mio&&Z.phase=='play'&&Z.turn==g.turno){const pe=pendiente();cola2={a:'fin',turn:g.turno,mov:g.jug[uno()].mov.join(''),all:botin(f).length==g.m.L.length,...(pe?{free:pe.i,from:pe.t}:{})};suelta()}aplica()}
+function finRed(){g.fase='pausa';g.acabado=true;pinta();const f=g.fr[g.t];if(g.mio&&Z.phase=='play'&&Z.turn==g.turno){const pe=pendiente();cola2={a:'fin',turn:g.turno,mov:aTexto(g.jug[uno()].mov),all:botin(f).length==g.m.L.length,...(pe?{free:pe.i,from:pe.t}:{})};suelta()}aplica()}
 let resH='';
 function resumen(){g.fase='pausa';const f=g.fr[g.t],b=botin(f),yo=g.mio||soy(),q=esc(P(actual().who).name),h=esc(P(Z.host).name),bt=(a,t,s)=>`<button class="b${s?' s':''}" data-a="${a}"><span class="t">${t}</span></button>`,fila=(...x)=>`<div class="fila">${x.join('')}</div>`;let x;
   if(Z.phase=='res'&&Z.pend>=0)x=`<h2>¡Rescate!</h2><p>${esc(P(Z.thieves[Z.pend].who).name)} recupera a su ladrón y juega los ${g.m.T-Z.pendFrom} pasos que le quedan.</p>${yo?fila(bt('rep2','Repetir',1),bt('sig2','Seguir')):`<p>Decide ${q}.</p>`}`;
@@ -64,8 +64,8 @@ function resumen(){g.fase='pausa';const f=g.fr[g.t],b=botin(f),yo=g.mio||soy(),q
 const mio=()=>P(Z.me);
 function aplicaReto(){if(!g||g.ronda!=Z.round){if(pz){clearInterval(pz.r);pz=null}anim=null;ocupado=false;g={m:Z.museum,niv:Z.level,reto:true,ronda:Z.round,jug:[],act:0,t0:0,max:Z.max,fase:'pausa',t:0};cierra();entra();if(Z.phase=='race'&&!mio().done)novedades('ya')}
   if(Z.phase=='over'){if(!g.visto){g.visto=true;if(pz){clearInterval(pz.r);pz=null}anim=null;cierra2();g.fase='pausa';pinta()}if(!ocupado)finReto()}else if(mio().done){g.fase='pausa';espera()}}
-const entrega=ok=>{const b=balance();g.fase='pausa';orden({a:'race',round:Z.round,ok,...b,mov:g.jug.map(j=>j.mov.join(''))})};
-function repasa(i){const p=Z.players[i];if(!p||!p.mov)return;ocupado=true;repite({...p,mov:p.mov.map(m=>m.split('').map(Number))},()=>{ocupado=false;resH='';aplica()})}
+const entrega=ok=>{const b=balance();g.fase='pausa';orden({a:'race',round:Z.round,ok,...b,mov:g.jug.map(j=>aTexto(j.mov))})};
+function repasa(i){const p=Z.players[i];if(!p||!p.mov)return;ocupado=true;repite({...p,mov:p.mov.map(m=>aMov(m))},()=>{ocupado=false;resH='';aplica()})}
 function espera(){const x=`<h2>Resultado entregado</h2><div>${Z.players.map((p,i)=>`<div class="jug${p.on?'':' off'}"><i class="dot" style="background:${COL[est][i%5]}"></i><span>${esc(p.name)}</span><small>${p.done?'Listo':p.on?'Jugando…':'Sin conexión'}</small></div>`).join('')}</div>${soy()?'<button class="b s" data-a="cerrar"><span class="t">Cerrar el duelo</span></button>':'<p>El resultado sale cuando acaben todos.</p>'}`;if(x!=resH||!$('capa').innerHTML){resH=x;panel(x)}}
 function finReto(){const x=podio(Z.players)+`<button class="b s" data-a="solR"><span class="t">Ver solución</span></button>${soy()?'<div class="fila"><button class="b s" data-a="sala2"><span class="t">Sala</span></button><button class="b" data-a="empezar"><span class="t">Otro museo</span></button></div>':`<p>Espera a que ${esc(P(Z.host).name)} elija otro museo.</p>`}`;if(x!=resH||!$('capa').innerHTML){resH=x;panel(x)}}
 const fueraDeAqui=()=>{vuelta++;tok=null;guarda(TK,null);if(A)A.salir();else{Z=null;g=null;clave='';errU='Saliste de la partida.';cierra2();entrada()}};
@@ -74,4 +74,5 @@ window.atras=()=>{if($('capa2').className)return cierra2();if(!Z)return fueraDeA
 window.boton2=b=>{const d=b.dataset;if(d.c){const v=d.c=='custom'?+d.v:d.v;orden({a:'host.config',[d.c]:v});return}if(d.x){orden({a:'host.remove',id:d.x});return}
   const F={unir(){const n=$('nm').value.trim();if(n)une(n);else{errU='Escribe tu nombre.';entrada()}},empezar:arranca,teToca,mirar(){cierra();g.fase='mira';pinta();aplica()},sig2:()=>orden({a:'next'}),rep2:()=>orden({a:'redo'}),mis2:()=>orden({a:'again'}),sala2:()=>orden({a:'host.lobby'}),sol2:()=>orden({a:'sol'}),entrega:()=>entrega(true),rinde:()=>entrega(false),cerrar:()=>orden({a:'close'}),solR(){ocupado=true;solucion(()=>{ocupado=false;resH='';aplica()})}};if(F[d.a])F[d.a]()};
 tok=guarda(TK);const n0=Q.get('n');entrada();
+$('app').classList.remove('carga');
 if(clave)une(n0||guarda('eco_nombre')||'Anfitrión');else if(tok)conecta();else if(n0)une(n0);

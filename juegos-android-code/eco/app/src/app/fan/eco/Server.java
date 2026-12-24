@@ -318,7 +318,7 @@ public class Server {
             if (a.optString("mode").matches("equipo|reto")) game.mode = a.optString("mode");
             if (a.has("level") && a.optString("level").matches("facil|normal|dificil|propia")) game.level = a.optString("level");
             if (a.has("exit")) game.exit = a.optInt("exit") == 1;
-            if (a.has("custom")) game.custom = a.optInt("custom") & 127;
+            if (a.has("custom")) game.custom = a.optInt("custom") & 8191;
             game.touch();
         } else if (k.equals("remove")) {
             Game.P t = game.byId(a.optString("id"));

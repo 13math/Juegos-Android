@@ -2,7 +2,7 @@
 
 Eco, © 2026 Carlos.
 
-Reglas, textos, dibujos y código se publican con la licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0): se puede copiar, compartir y adaptar el juego citando la autoría, indicando los cambios, sin fines comerciales y con esta misma licencia.
+Reglas, textos, dibujos, música y código se publican con la licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0): se puede copiar, compartir y adaptar el juego citando la autoría, indicando los cambios, sin fines comerciales y con esta misma licencia.
 
 Resumen: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
 Texto legal completo: `app/assets/licencias/CC-BY-NC-SA-4.0.txt`
