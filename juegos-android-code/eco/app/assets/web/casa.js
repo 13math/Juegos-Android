@@ -15,7 +15,12 @@ function licencia(){panel(`<h2>Créditos y licencia</h2><div class="rol lleno"><
 window.boton2=b=>{const a=b.dataset.a;if(a=='lic')return licencia();if(avBoton(b))return;if(!A)return;
   if(a=='crear'){const n=nombre();if(n)A.crear(n)}if(a=='reanudar')A.reanudar();if(b.dataset.u){const n=nombre();if(n)A.unir(b.dataset.u,n)}
   if(a=='ir'){let v=$('ip').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/,/g,'.');if(!/^[0-9.]{7,15}(:\d{2,5})?$/.test(v))return err('Escribe la dirección que aparece en el móvil que creó la partida, por ejemplo 192.168.1.20:8785.');if(!v.includes(':'))v+=':8785';const n=nombre();if(n)A.unir('http://'+v,n)}};
-window.atras=()=>{if($('capa').className=='v ini'){if(A)A.cerrar()}else if(g&&g.av!=null)mapa(g.av);else{error='';inicio()}};
+// salir: si hay una partida sin acabar, antes pregunta. El código y la solución solo salen si no se ha visto ya la solución
+const alInicio=()=>{cierra2();if(g&&g.av!=null)mapa(g.av);else{error='';inicio()}};
+window.atras=()=>{if($('capa2').className)return cierra2();if($('capa').className=='v ini'){if(A)A.cerrar();return}if(!g||g.hecho)return alInicio();
+  const av=g.av!=null,nueva=!yaVista(g.m.id),sol=nueva&&!g.duelo&&g.fase!='final';
+  dudas(`<h2>${av?'¿Salir del nivel?':'¿Salir de la partida?'}</h2><p>Se pierde lo que llevas en este museo.${!nueva?'':av?' Podrás volver a intentarlo desde el mapa.':' Con el código puedes volver a jugarlo desde cero.'}</p>${nueva&&!av?verCodigo(g.m):''}${botonesSalir}${sol?'<button class="b s" data-b="sol"><span class="t">Ver solución</span></button><p class="sub">Si la ves, este museo ya no da estrellas.</p>':''}`)};
+$('capa2').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){copia(b.dataset.k);b.textContent='Copiado';return}const k=b.dataset.b;if(k=='si')return alInicio();cierra2();if(k=='sol')solYa()};
 inicio();const errorHash=()=>{const h=location.hash.slice(1);if(h&&h!='abre')err(decodeURIComponent(h))};errorHash();addEventListener('hashchange',errorHash);
 // La app abre home.html#abre: aparece el logotipo y luego los botones. Al volver de una partida no se repite; un toque lo salta.
 if(location.hash=='#abre'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.body.classList,fin=()=>{clearTimeout(r);c.remove('abre');document.removeEventListener('pointerdown',salta);abre0=Math.min(abre0,performance.now()-ABRE*1000+300)};const no=e=>{e.stopPropagation();e.preventDefault()},salta=()=>{fin();document.addEventListener('click',no,true);setTimeout(()=>document.removeEventListener('click',no,true),450)};let r=0,ya=()=>{if(r)return;abre0=performance.now();r=setTimeout(fin,ABRE*1000-300)};

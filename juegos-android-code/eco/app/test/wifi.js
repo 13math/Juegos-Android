@@ -27,7 +27,7 @@ const errs=[],dl=setTimeout(()=>{console.log(modo,N,'SE COLGÓ');srv.kill();proc
   await sh(p,'perdido');await p.click('[data-a=sol2]');await Promise.all(ps.map(x=>x.waitForFunction(()=>Z.sol&&g.fase=='pausa'&&document.querySelector('.p h2')&&document.querySelector('.p h2').textContent.includes('Así'),null,{timeout:25000})));await sh(ps[1],'solucion');if(!await ps[1].evaluate(()=>logradas(g.m,g.fr[g.t]).length==g.m.L.length))errs.push('solución mala');console.log('rescate',uno1,dos)}
  else if(modo=='reto'){const toca=async(p,mv)=>{for(let k=0;k<14;k++){await p.waitForFunction(()=>!anim);if(await p.evaluate(()=>g.fase!='juega'||g.t>=g.m.T))break;await p.evaluate(d=>mueve(d),mv[k]);await p.waitForFunction(()=>!anim)}await p.waitForSelector('#capa .p',{timeout:25000})};
   await Promise.all(ps.map(async(p,i)=>{await p.waitForFunction(()=>g&&g.reto);if(await p.$('.fi'))await p.click('[data-a=ya]');const sol=await p.evaluate(()=>g.m.sol);
-   if(i==N-1){await toca(p,Array(14).fill(4));await p.click('#salir');await p.click('[data-b=rinde]');return}
+   if(i==N-1){await toca(p,Array(14).fill(4));await p.click('#salir');if(!await p.isVisible('#capa2 .cod'))throw Error('sin código');await p.click('[data-b=rinde]');return}
    if(i==1){await toca(p,Array(14).fill(4));await p.click('[data-a=sig]');await p.waitForFunction(()=>g.fase=='juega')}
    for(let k=0;k<sol.length;k++){await toca(p,sol[k]);if(k<sol.length-1){await p.click('[data-a=sig]');await p.waitForFunction(()=>g.fase=='juega')}}
    await sh(p,'entrega'+i);if(!i)await p.waitForTimeout(1500);await p.click('[data-a=entrega]');if(!i){await p.waitForTimeout(400);await sh(p,'espera')}}));

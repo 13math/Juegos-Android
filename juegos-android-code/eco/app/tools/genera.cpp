@@ -112,7 +112,7 @@ bool crea(M&m,int fl,int par){m=M();m.fl=fl;m.T=fl&SAL?14:10;memset(m.R,0,Z);mem
   vector<int>v,w;for(int c=0;c<Z;c++)if(!us[c]&&sirve(c))v.push_back(c);int n=ri(1,2);
   // en Difícil, a veces, uno de los dos está demasiado lejos y solo sirve para tentar
   if((fl|SAL)==127&&rnd()<.4){for(int c=0;c<Z;c++)if(!us[c]&&!sirve(c)&&d0[c]<=m.T-2)w.push_back(c);if(w.size())n=1;}if((int)v.size()<n)return 0;for(int i=0;i<n;i++){int k=ri(0,(int)v.size()-1);us[v[k]]=1;m.C.push_back(v[k]);v.erase(v.begin()+k);}if(w.size()){int c=w[ri(0,(int)w.size()-1)];us[c]=1;m.C.push_back(c);}}
- if(fl&ESC){int n=ri(2,3);for(int k=0;k<200&&(int)m.E.size()<n;k++){int c=ri(0,Z-1);if(us[c]||(!vis[c]&&k<120&&m.E.size()<2))continue;us[c]=1;m.E.push_back(c);}}
+ if(fl&ESC){int n=ri(2,3);for(int k=0;k<200&&(int)m.E.size()<n;k++){int c=ri(0,Z-1);bool g0=0;for(auto&g:m.G){int gc,gf;gua(g,0,gc,gf);g0|=gc==c;}if(us[c]||g0||(!vis[c]&&k<120&&m.E.size()<2))continue;us[c]=1;m.E.push_back(c);}} // ninguna planta donde empieza un guardia
  m.J=-1;if(fl&RES){for(int k=0;k<200&&m.J<0;k++){int c=ri(0,Z-1),n=0;for(int d=0;d<4;d++)n+=m.bd[c][d]==1;if(us[c]||n<2||m.d[m.S][c]<4||cer[c])continue;bool mal=0;for(auto&g:m.G)for(int x:g.p)mal|=x==c;if(mal)continue;m.J=c;us[c]=1;}if(m.J<0)return 0;}
  m.prep();return 1;}
 string js(const M&m,int par,const vector<vector<int>>&sol){string o="{";auto n=[](int x){return to_string(x);};auto arr=[&](const char*k,auto&v,auto f){o+=string("\"")+k+"\":[";for(size_t i=0;i<v.size();i++)o+=(i?",":"")+f(v[i]);o+="],";};

@@ -59,6 +59,8 @@ ol{padding-left:1.3em;display:grid;gap:7px;font-size:16px}
 
 .cre{align-self:center;border:0;background:none;color:inherit;font:inherit;font-size:15px;padding:4px 10px;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
+/* sin partida en marcha no se ve la última detrás de los paneles */
+.vacia #nom,.vacia #van,.vacia #reloj,.vacia #tab,.vacia #pista,.vacia #bot{visibility:hidden}
 /* aventura */
 #capa.mapa,#capa.cuento{gap:12px}#capa.mapa>.b{flex:none}.mc{display:flex;justify-content:space-between;align-items:center;font-size:18px}.mc h2{font:var(--t);font-size:32px;line-height:1}.mc b{color:var(--marca)}
 #ruta{flex:1;margin:0 -14px}#ruta section{position:relative;background:linear-gradient(color-mix(in srgb,var(--z) 45%,var(--fondo)),color-mix(in srgb,var(--z) 20%,var(--fondo)))}#ruta svg{position:absolute;inset:0;width:100%;height:100%}#ruta path{fill:none;stroke:#ffffff40;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 17;vector-effect:non-scaling-stroke}
