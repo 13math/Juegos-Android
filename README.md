@@ -2,7 +2,7 @@
 
 Seis juegos de mesa y uno digital, en español, para jugar con un solo móvil o con varios por wifi. Sin anuncios, sin cuentas y sin internet.
 
-Los publico en mi web, 13math, y aquí está su código.
+Los publico en mi web, [13math.com](https://13math.com), y aquí está su código.
 
 ## Juegos de mesa
 
